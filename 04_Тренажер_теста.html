@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр к тесту ПСП — Шиман 2026</title>
+<style>
+  :root {
+    --bg: #0f1219;
+    --bg-card: #171c28;
+    --bg-elev: #1f2636;
+    --border: #2c354b;
+    --text: #e8ecf4;
+    --muted: #98a4be;
+    --accent: #6366f1;
+    --accent-hover: #7c7ff5;
+    --green: #10b981;
+    --green-bg: rgba(16, 185, 129, 0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.15);
+    --shadow: 0 12px 32px rgba(0,0,0,0.35);
+  }
+  [data-theme="light"] {
+    --bg: #f3f5fa;
+    --bg-card: #ffffff;
+    --bg-elev: #eef2f8;
+    --border: #d5dce9;
+    --text: #182030;
+    --muted: #5a667e;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --green: #059669;
+    --green-bg: rgba(5, 150, 105, 0.12);
+    --red: #dc2626;
+    --red-bg: rgba(220, 38, 38, 0.11);
+    --amber: #d97706;
+    --amber-bg: rgba(217, 119, 6, 0.13);
+    --shadow: 0 8px 24px rgba(15,23,42,0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  button, .btn {
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: 0.15s ease;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  button.primary:hover { background: var(--accent-hover); }
+  button.success {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  button.danger-outline { color: var(--red); border-color: rgba(239,68,68,0.4); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .stat-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .stat-val { font-size: 1.35rem; font-weight: 700; }
+  .stat-lbl { font-size: 0.8rem; color: var(--muted); }
+
+  .modes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .mode-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .mode-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .mode-card p { margin: 0; font-size: 0.87rem; color: var(--muted); }
+  .mode-controls { display: flex; flex-direction: column; gap: 8px; }
+  .inline-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  select, input[type="text"], input[type="number"] {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  select { max-width: 100%; }
+  .topic-checks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+    max-height: 190px;
+    overflow-y: auto;
+    padding: 8px;
+    background: var(--bg-elev);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .topic-check {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .session-wrap { display: none; }
+  .session-wrap.active { display: block; }
+  .menu-wrap.hidden { display: none; }
+
+  .session-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .progress-outer {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-elev);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-inner {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .q-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .badge {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .badge.trap { background: var(--amber-bg); color: var(--amber); border-color: rgba(245,158,11,0.35); }
+  .badge.real { background: rgba(99,102,241,0.16); color: #9ea0ff; border-color: rgba(99,102,241,0.35); }
+  [data-theme="light"] .badge.real { color: #4338ca; }
+  .badge.multi { background: rgba(16,185,129,0.13); color: var(--green); border-color: rgba(16,185,129,0.35); }
+
+  .q-text {
+    font-size: 1.13rem;
+    font-weight: 600;
+    margin: 0 0 16px;
+    white-space: pre-wrap;
+  }
+  .q-hint {
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin: -10px 0 14px;
+  }
+  .options { display: flex; flex-direction: column; gap: 9px; }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-size: 0.96rem;
+    line-height: 1.4;
+    width: 100%;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+  .opt-btn.selected { border-color: var(--accent); background: rgba(99,102,241,0.16); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-bg); }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); }
+  .opt-key {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .opt-btn.correct .opt-key { background: var(--green); color: #fff; border-color: var(--green); }
+  .opt-btn.wrong .opt-key { background: var(--red); color: #fff; border-color: var(--red); }
+
+  .text-answer-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .text-answer-row input {
+    flex: 1;
+    min-width: 220px;
+    font-size: 1.02rem;
+    padding: 11px 14px;
+  }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-bg); border-color: rgba(16,185,129,0.45); }
+  .feedback.bad { background: var(--red-bg); border-color: rgba(239,68,68,0.45); }
+  .feedback-title { font-weight: 700; margin-bottom: 4px; }
+  .feedback-ref { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+
+  .session-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .flash-answer {
+    display: none;
+    margin-top: 14px;
+    padding: 15px;
+    border-radius: 12px;
+    background: var(--green-bg);
+    border: 1px solid rgba(16,185,129,0.4);
+  }
+  .flash-answer.show { display: block; }
+  .flash-ans-main { font-size: 1.06rem; font-weight: 700; margin-bottom: 6px; }
+
+  .results-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    display: none;
+  }
+  .results-card.show { display: block; }
+  .topic-breakdown {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  .topic-breakdown th, .topic-breakdown td {
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .wrong-item {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+  .timer-pill {
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 99px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-pill.warn { color: var(--red); border-color: var(--red); }
+  .kbd-hint { font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>Тренажёр к тесту по ПСП (Шиман, 2026)</h1>
+      <p>63 реальных вопроса из тестов + дополнительные вопросы строго по материалам курса</p>
+    </div>
+    <div class="header-actions">
+      <button id="btnTheme" title="Переключить тему">☀️ Светлая тема</button>
+      <button id="btnResetProgress" class="danger-outline" title="Сбросить историю ошибок и выученных карточек">Сбросить прогресс</button>
+    </div>
+  </header>
+
+  <div id="menuWrap" class="menu-wrap">
+    <div class="stats-bar">
+      <div class="stat-box"><div class="stat-val" id="statTotal">0</div><div class="stat-lbl">Всего вопросов в базе</div></div>
+      <div class="stat-box"><div class="stat-val" id="statSolved">0</div><div class="stat-lbl">Решено верно (уникальных)</div></div>
+      <div class="stat-box"><div class="stat-val" id="statErrors">0</div><div class="stat-lbl">В списке ошибок</div></div>
+      <div class="stat-box"><div class="stat-val" id="statCards">0</div><div class="stat-lbl">Карточек «Знаю»</div></div>
+    </div>
+
+    <div class="modes-grid">
+      <div class="mode-card">
+        <div>
+          <h3>⚡ 1. Быстрые карточки (до сна)</h3>
+          <p>Режим флеш-карточек для Этапа 1 и утреннего блица: вопрос → подумал → открыл ответ → «Знаю» или «Повторить».</p>
+        </div>
+        <div class="mode-controls">
+          <select id="flashFilter">
+            <option value="all">Все вопросы (перемешать)</option>
+            <option value="traps">Только ловушки Шимана</option>
+            <option value="real">Только реальные тесты (63)</option>
+            <option value="unlearned">Ещё не отмеченные «Знаю»</option>
+          </select>
+          <button class="primary" id="startFlash">Открыть карточки</button>
+        </div>
+      </div>
+
+      <div class="mode-card">
+        <div>
+          <h3>🎯 2. Реальные тесты Шимана</h3>
+          <p>Прямая тренировка вопросов из PDF «Итоговый тест» и «Первый тест» с мгновенной проверкой и объяснением.</p>
+        </div>
+        <div class="mode-controls">
+          <select id="realSet">
+            <option value="final">Итоговый тест Шимана (54 вопроса)</option>
+            <option value="first">Первый тест Шимана (19 вопросов)</option>
+            <option value="allReal">Все уникальные реальные + ловушки (63 вопроса)</option>
+          </select>
+          <label class="topic-check"><input type="checkbox" id="realShuffle"> Перемешать порядок</label>
+          <button class="primary" id="startReal">Начать реальный тест</button>
+        </div>
+      </div>
+
+      <div class="mode-card">
+        <div>
+          <h3>⏱️ 3. Имитация экзамена (54 вопроса)</h3>
+          <p>Боевой режим как на Quizizz: ответы проверяются в конце, таймер, итоговый процент и разбор ошибок по темам.</p>
+        </div>
+        <div class="mode-controls">
+          <div class="inline-row">
+            <label for="examMinutes" style="font-size:0.86rem;color:var(--muted)">Таймер (мин):</label>
+            <input type="number" id="examMinutes" value="15" min="5" max="60" style="width:78px">
+          </div>
+          <button class="primary" id="startExam">Запустить экзамен (54 вопр.)</button>
+        </div>
+      </div>
+
+      <div class="mode-card">
+        <div>
+          <h3>🔁 4. Работа над ошибками</h3>
+          <p>Все вопросы, где ты ошибся, попадают сюда. Вопрос исчезает из списка после одного правильного ответа.</p>
+        </div>
+        <div class="mode-controls">
+          <div style="font-size:0.86rem;color:var(--muted)" id="errorCardHint">Ошибок пока нет — молодец!</div>
+          <button class="primary" id="startErrors">Отработать ошибки</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mode-card">
+      <div>
+        <h3>📚 5. Тренировка по выбранным темам</h3>
+        <p>Отметь нужные темы (по умолчанию выбраны все) и пробеги вопросы с мгновенным разбором.</p>
+        <div class="inline-row" style="margin-top:8px">
+          <button type="button" id="btnTopicsAll">Выбрать все</button>
+          <button type="button" id="btnTopicsNone">Снять все</button>
+          <label class="topic-check"><input type="checkbox" id="topicShuffle" checked> Перемешать</label>
+          <label class="topic-check"><input type="checkbox" id="topicOnlyExtra"> Только доп. вопросы по материалам</label>
+        </div>
+        <div class="topic-checks" id="topicCheckboxes"></div>
+      </div>
+      <div class="inline-row" style="margin-top:10px">
+        <button class="primary" id="startTopics">Начать тренировку по темам</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sessionWrap" class="session-wrap">
+    <div class="session-top">
+      <div class="inline-row">
+        <button id="btnBackMenu">← В меню</button>
+        <strong id="sessionTitle">Режим</strong>
+      </div>
+      <div class="inline-row">
+        <span class="badge" id="sessionCounter">1 / 54</span>
+        <span class="badge" id="sessionScore">Верно: 0</span>
+        <span class="timer-pill" id="timerPill" style="display:none">15:00</span>
+      </div>
+    </div>
+    <div class="progress-outer"><div class="progress-inner" id="progressBar"></div></div>
+
+    <div id="qCard" class="q-card">
+      <div class="badges" id="qBadges"></div>
+      <p class="q-text" id="qText"></p>
+      <div class="q-hint" id="qHint"></div>
+
+      <div id="quizBody">
+        <div class="options" id="optionsBox"></div>
+        <div class="text-answer-row" id="textBox" style="display:none">
+          <input type="text" id="textInput" placeholder="Введи точный ответ...">
+          <button class="primary" id="btnSubmitText">Ответить</button>
+        </div>
+        <div style="margin-top:12px" id="multiSubmitRow" style="display:none">
+          <button class="primary" id="btnSubmitMulti">Подтвердить выбор</button>
+        </div>
+        <div class="feedback" id="feedbackBox">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <div id="feedbackBody"></div>
+          <div class="feedback-ref" id="feedbackRef"></div>
+        </div>
+      </div>
+
+      <div id="flashBody" style="display:none">
+        <button class="primary" id="btnShowFlash">Показать ответ (Пробел)</button>
+        <div class="flash-answer" id="flashAnswer">
+          <div class="flash-ans-main" id="flashAnsText"></div>
+          <div id="flashAnsExp"></div>
+          <div class="feedback-ref" id="flashAnsRef"></div>
+        </div>
+      </div>
+
+      <div class="session-footer">
+        <div class="inline-row">
+          <button id="btnPrev">← Назад</button>
+        </div>
+        <div class="inline-row" id="flashActionBtns" style="display:none">
+          <button id="btnFlashRepeat">🔁 Повторить (1)</button>
+          <button class="success" id="btnFlashKnow">✅ Знаю (2)</button>
+        </div>
+        <div class="inline-row" id="quizNextBtns">
+          <button class="primary" id="btnNext">Следующий →</button>
+        </div>
+      </div>
+      <div class="kbd-hint" id="kbdHint">Горячие клавиши: 1–5 выбор варианта • Enter подтвердить / далее</div>
+    </div>
+
+    <div id="resultsCard" class="results-card">
+      <h2 id="resTitle" style="margin-top:0">Итоги</h2>
+      <p id="resSummary" style="font-size:1.05rem"></p>
+      <table class="topic-breakdown" id="resTable">
+        <thead><tr><th>Тема</th><th>Результат</th><th>%</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="inline-row" style="margin-bottom:16px">
+        <button class="primary" id="btnResErrors">Отработать ошибки</button>
+        <button id="btnResMenu">Вернуться в меню</button>
+      </div>
+      <div id="resWrongList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOPICS = [
+  "1. Модели OSI и TCP/IP, Ethernet, IP, Утилиты",
+  "2. Winsock2 (Сокеты Windows)",
+  "3. IPC: Named Pipe и Mailslot",
+  "4. Протокол DHCP",
+  "5. Система доменных имён DNS",
+  "6. NAT, Брандмауэр, Proxy, Ремейлер",
+  "7. Протокол HTTP",
+  "8. Формат сообщений Internet (RFC 5322)",
+  "9. RPC, XML-RPC, SOAP и WSDL",
+  "10. Безопасность в сетях и параллельный сервер"
+];
+
+const QUESTIONS = [
+  // ================= ИТОГОВЫЙ ТЕСТ ШИМАНА (54 вопроса, source: 'final') =================
+  {
+    id: "fin_01", topic: 9, source: "final", type: "single", trap: true,
+    question: "Чему соответствует определение \"XML-формат, который описывает состав веб-сервиса\" ?",
+    options: ["WSDL", "SOAP", "XLST", "UDDI"],
+    answer: 0,
+    explanation: "WSDL (Web Services Description Language) — язык на базе XML для описания состава, интерфейса и адреса веб-сервиса. SOAP — протокол обмена сообщениями; UDDI — каталог/реестр веб-сервисов; XSLT — язык преобразования XML.",
+    ref: "Итоговый тест Шимана, вопрос 1"
+  },
+  {
+    id: "fin_02", topic: 1, source: "final", type: "single", trap: false,
+    question: "Чему соответствует определение \"Наборы правил и соглашений, описывающих процедуры взаимодействия каждого уровня модели с соседними уровнями\"?",
+    options: ["Эталонная модель ISO/OSI", "Сетевой протокол", "Интерфейс взаимодействия", "Модель TCP/IP"],
+    answer: 1,
+    explanation: "Дословное определение понятия «сетевой протокол» из Главы 1.2 учебно-методического пособия.",
+    ref: "Итоговый тест №2 / Первый тест №8 / Глава 1.2"
+  },
+  {
+    id: "fin_03", topic: 2, source: "final", type: "single", trap: false,
+    question: "Что является результатом функции RECV?",
+    options: ["Полученное сообщение", "Количество полученных байт", "Запись сообщения в буфер данных", "Чтения сообщения из буфера данных"],
+    answer: 1,
+    explanation: "Функция recv(...) возвращает реальное количество принятых байт данных (либо 0 при закрытии соединения, либо SOCKET_ERROR при ошибке).",
+    ref: "Итоговый тест №3 / Первый тест №13 / Глава 3.11"
+  },
+  {
+    id: "fin_04", topic: 1, source: "final", type: "single", trap: false,
+    question: "Определение \"Множественный доступ с контролем несущей и обнаружением коллизий\" соответствует понятию",
+    options: ["CSMA/SSD", "CSMA/SD", "CSMA/CD", "CSMA/HDD", "CSMA/DVD"],
+    answer: 2,
+    explanation: "CSMA/CD — Carrier Sense Multiple Access with Collision Detection, метод доступа к среде в сетях Ethernet.",
+    ref: "Итоговый тест №4 / Первый тест №2 / Глава 2.3"
+  },
+  {
+    id: "fin_05", topic: 4, source: "final", type: "single", trap: true,
+    question: "Что НЕ передаётся клиенту от сервера при выдаче IP-адреса по DHCP?",
+    options: ["IP-адрес", "Маска подсети", "IP-адрес сервера", "Срок аренды", "Символьное имя сервера"],
+    answer: 4,
+    explanation: "При выдаче IP-адреса сервер передаёт клиенту IP-адрес (yiaddr), маску (опция 1), IP-адрес сервера (siaddr / опция 54) и срок аренды (опция 51). Символьное имя DHCP-сервера (если не задействовано поле sname для TFTP) в базовой конфигурации IP не передаётся.",
+    ref: "Итоговый тест №5 / DHCP.pptx"
+  },
+  {
+    id: "fin_06", topic: 4, source: "final", type: "single", trap: false,
+    question: "Когда наступает второе состояние пролонгации срока аренды адреса, выданного клиенту по DHCP?",
+    options: ["1/2 срока", "7/8 срока", "3/4 срока", "5/6 срока", "2/3 срока"],
+    answer: 1,
+    explanation: "1-е состояние RENEWING (T1) — на 1/2 (50%) срока аренды (unicast запрос своему серверу). 2-е состояние REBINDING (T2) — на 7/8 (87.5%) срока аренды (broadcast запрос любому серверу).",
+    ref: "Итоговый тест №6 / DHCP.docx, DHCP.pptx слайд 22"
+  },
+  {
+    id: "fin_07", topic: 4, source: "final", type: "single", trap: true,
+    question: "Как называет сообщение, которым сервер устанавливает настройки клиенту на время аренды по DHCP?",
+    options: ["DHCPRELEASE", "DHCPACK", "DHCPNACK", "DHCPOFFER", "DHCPLECLINE"],
+    answer: 1,
+    explanation: "DHCPOFFER только предлагает вариант адреса, а окончательно подтверждает и устанавливает параметры конфигурации на время аренды именно DHCPACK.",
+    ref: "Итоговый тест №7 / DHCP.docx"
+  },
+  {
+    id: "fin_08", topic: 4, source: "final", type: "single", trap: false,
+    question: "Как называет первое сообщение, которое хост посылает в сеть для получения настроек по DHCP?",
+    options: ["DHCPDISCOVER", "DHCPOFFER", "DHCPACK", "DHCPRELEASE", "DHCPNACK"],
+    answer: 0,
+    explanation: "Клиент (ещё с адресом 0.0.0.0) шлёт широковещательно (255.255.255.255) сообщение DHCPDISCOVER для поиска DHCP-серверов.",
+    ref: "Итоговый тест №8 / DHCP.docx"
+  },
+  {
+    id: "fin_09", topic: 4, source: "final", type: "single", trap: false,
+    question: "На каких портах работают клиент и сервер DHCP?",
+    options: ["67 и 68", "53 и 52", "20 и 21", "73 и 74", "80 и 81"],
+    answer: 0,
+    explanation: "Сервер DHCP принимает запросы на UDP-порт 67, а клиент принимает ответы на UDP-порт 68 (унаследовано от BOOTP).",
+    ref: "Итоговый тест №9 / DHCP.docx, DHCP.pptx слайд 7"
+  },
+  {
+    id: "fin_10", topic: 6, source: "final", type: "single", trap: false,
+    question: "Что соответствует определению ремейлер?",
+    options: [
+      "сервер, автоматически отвечающий на приходящие электронные письма",
+      "сервер, получающий сообщение электронной почты и переправляющий его по адресу, указанному отправителем, уничтожая информацию об отправителе",
+      "названия сервера в лабораторной работе Mailslot",
+      "все перечисленные варианты"
+    ],
+    answer: 1,
+    explanation: "Ремейлер (remailer) пересылает письмо, удаляя сведения об отправителе (бывают анонимные и псевдо-анонимные; пример 3-го поколения — Mixminion).",
+    ref: "Итоговый тест №10 / NAT.pptx слайд 13"
+  },
+  {
+    id: "fin_11", topic: 6, source: "final", type: "single", trap: true,
+    question: "Для чего НЕ используют PROXY-сервер?",
+    options: [
+      "Кэширование данных",
+      "Обеспечение доступа с компьютеров локальной сети в Интернет",
+      "Обеспечение трансляции IP-адресов",
+      "Сжатие данных",
+      "Защита локальной сети от внешнего доступа"
+    ],
+    answer: 2,
+    explanation: "Трансляцией IP-адресов занимается NAT, а не прокси-сервер. Прокси обеспечивает доступ, кэширование, сжатие, фильтрацию/защиту и анонимизацию.",
+    ref: "Итоговый тест №11 / NAT.pptx слайд 12"
+  },
+  {
+    id: "fin_12", topic: 6, source: "final", type: "multi", trap: true,
+    question: "В зависимости от уровня модели OSI, на каких уровнях функционируют брандмауэры?",
+    options: [
+      "пакетный фильтр",
+      "шлюз сеансового уровня",
+      "шлюз прикладного уровня",
+      "шлюз транспортного уровня",
+      "шлюз физического уровня"
+    ],
+    answer: [0, 1, 2],
+    explanation: "В презентации NAT.pptx (слайд 10–11) выделены 3 уровневых типа (+ многоуровневый SPI): пакетный фильтр (сетевой), шлюз сеансового уровня (сеансовый), шлюз прикладного уровня (прикладной). «Шлюз транспортного уровня» не отмечать!",
+    ref: "Итоговый тест №12 / NAT.pptx слайды 10–11"
+  },
+  {
+    id: "fin_13", topic: 6, source: "final", type: "multi", trap: false,
+    question: "Что соответствует описанию \"комплекс аппаратных или программных средств, осуществляющий контроль и фильтрацию проходящих через него сетевых пакетов в соответствии с заданными правилами\"?",
+    options: ["Сетевой экран", "Межсетевой экран", "Firewall", "Brandmauer", "Ремейлер"],
+    answer: [0, 1, 2, 3],
+    explanation: "Все 4 термина — синонимы межсетевого экрана (по NAT.docx и NAT.pptx слайд 9). Ремейлер относится к анонимной пересылке почты.",
+    ref: "Итоговый тест №13 / NAT.pptx слайд 9"
+  },
+  {
+    id: "fin_14", topic: 6, source: "final", type: "multi", trap: false,
+    question: "Укажите все достоинства использования NAT",
+    options: [
+      "Позволяет сэкономить IP-адреса",
+      "Позволяет предотвратить или ограничить обращение снаружи ко внутренним хостам",
+      "Позволяет скрыть определённые внутренние сервисы внутренних хостов/серверов",
+      "Все протоколы могут преодолеть NAT",
+      "Пакеты передаются без каких-либо изменений от отправителя получателю"
+    ],
+    answer: [0, 1, 2],
+    explanation: "Ровно 3 функции/достоинства со слайда 8 NAT.pptx. Не все протоколы преодолевают NAT, и заголовки пакетов NAT как раз модифицирует.",
+    ref: "Итоговый тест №14 / NAT.pptx слайд 8"
+  },
+  {
+    id: "fin_15", topic: 6, source: "final", type: "text", trap: false,
+    question: "Назовите механизм в сетях TCP/IP, который позволяет преобразовывать IP-адреса из локальных в глобальные при передаче транзитных пакетов.",
+    answer: ["NAT"],
+    explanation: "NAT — Network Address Translation (преобразование сетевых адресов).",
+    ref: "Итоговый тест №15 / NAT.docx"
+  },
+  {
+    id: "fin_16", topic: 6, source: "final", type: "single", trap: false,
+    question: "Каких трансляций адресов NAT не существует?",
+    options: ["Статический NAT", "Динамический NAT", "Перегруженный NAT", "Маскарадинг", "Загруженный NAT"],
+    answer: 4,
+    explanation: "Существуют Статический, Динамический и Перегруженный (PAT/NAPT/Маскарадинг). «Загруженного NAT» не бывает.",
+    ref: "Итоговый тест №16 / NAT.pptx слайд 7"
+  },
+  {
+    id: "fin_17", topic: 8, source: "final", type: "text", trap: false,
+    question: "Как называется процесс разбиения значение поля на несколько строк?",
+    answer: ["фальцовка"],
+    explanation: "В RFC 5322 («Формат сообщений Internet») перенос длинного значения поля на новую строку перед пробельным символом называется фальцовкой (folding). Обратный процесс — расфальцовка.",
+    ref: "Итоговый тест №17 / формат сообщений интернет.ppt"
+  },
+  {
+    id: "fin_18", topic: 8, source: "final", type: "single", trap: false,
+    question: "Чем разделяется имя поля заголовка и его значение в \"Формате сообщений Internet\" ?",
+    options: ["-", ":", "пробел", "=", ":="],
+    answer: 1,
+    explanation: "Имя поля и его содержимое в RFC 5322 разделяются двоеточием «:».",
+    ref: "Итоговый тест №18 / формат сообщений интернет.ppt"
+  },
+  {
+    id: "fin_19", topic: 8, source: "final", type: "multi", trap: false,
+    question: "Какие ограничения накладывает спецификация \"Форматы сообщений Internet\" на число символов в строке?",
+    options: ["998", "78", "425", "512", "127"],
+    answer: [0, 1],
+    explanation: "RFC 5322 накладывает 2 ограничения: не более 998 символов (обязательно) и не более 78 символов (рекомендуется) без учёта CRLF.",
+    ref: "Итоговый тест №19 / формат сообщений интернет.ppt"
+  },
+  {
+    id: "fin_20", topic: 9, source: "final", type: "single", trap: false,
+    question: "Каким языком отписывается интерфейс между вызывающей программой и клиентской и серверной заглушками в RPC?",
+    options: ["IDL", "NDIS", "C++", "C#", "XML"],
+    answer: 0,
+    explanation: "IDL (Interface Definition Language) — кроссплатформенный язык спецификации интерфейсов в RPC.",
+    ref: "Итоговый тест №20 / rpc.pptx слайд 12"
+  },
+  {
+    id: "fin_21", topic: 9, source: "final", type: "single", trap: true,
+    question: "Что в RPC занимает больше всего времени?",
+    options: ["Вызов стаба", "Упаковка параметров", "Передача по сети", "Получение пакета от контроллера", "Вычисление контрольной суммы"],
+    answer: 2,
+    explanation: "По графику 14 этапов выполнения RPC (rpc.pptx слайд 11) наибольшую долю времени занимает передача по сети Ethernet.",
+    ref: "Итоговый тест №21 / rpc.pptx слайд 11"
+  },
+  {
+    id: "fin_22", topic: 9, source: "final", type: "text", trap: false,
+    question: "Как называется процесс передачи параметров при вызове удаленной процедуры? (ответ писать русскими маленькими буквами)",
+    answer: ["маршалинг"],
+    explanation: "Процесс упаковки и передачи параметров при RPC называется маршалингом (parameter marshaling).",
+    ref: "Итоговый тест №22 / rpc.pptx слайд 2"
+  },
+  {
+    id: "fin_23", topic: 9, source: "final", type: "multi", trap: true,
+    question: "Что делает СТАБ в удаленном вызове процедур?",
+    options: [
+      "Формирование сообщения",
+      "Распаковка сообщения",
+      "Объявляет удаленные процедуры",
+      "Передаёт данные принимающей стороне"
+    ],
+    answer: [0, 1],
+    explanation: "По rpc.pptx (слайд 10) заглушки (стабы) формируют сообщение (упаковывают параметры/результат) и распаковывают его. Саму передачу выполняет служба RPC ОС, а объявляет процедуры IDL.",
+    ref: "Итоговый тест №23 / rpc.pptx слайд 10"
+  },
+  {
+    id: "fin_24", topic: 3, source: "final", type: "single", trap: true,
+    question: "С помощью какой функции клиент может прочитать сообщения, используя MailSlot?",
+    options: ["WriteFile", "ReadFile", "CreateFile", "Отсутствует"],
+    answer: 3,
+    explanation: "ЛОВУШКА! Mailslot работает только в одну сторону — от клиента к серверу. Клиент может только писать (WriteFile), а читать (ReadFile) может только сервер. У клиента функции чтения нет!",
+    ref: "Итоговый тест №24 / Глава 5.2, 5.5"
+  },
+  {
+    id: "fin_25", topic: 7, source: "final", type: "single", trap: true,
+    question: "Какой метод (протокол HTTP) применяется для загрузки содержимого запроса на указанный в запросе URI ?",
+    options: ["GET", "PUT", "POST", "PATCH", "HEAD"],
+    answer: 1,
+    explanation: "По слайду 20 Протокол HTTP.pptx: PUT применяется для загрузки содержимого запроса на указанный в запросе URI. (POST передаёт пользовательские данные ресурсу на обработку.)",
+    ref: "Итоговый тест №25 / Протокол HTTP.pptx слайд 20"
+  },
+  {
+    id: "fin_26", topic: 7, source: "final", type: "multi", trap: false,
+    question: "Выберите существующие коды состояния в HTTP-ответах.",
+    options: ["80", "200", "301", "404", "603"],
+    answer: [1, 2, 3],
+    explanation: "Существуют коды классов 1xx–5xx: 200 (OK), 301 (Moved Permanently), 404 (Not Found). 80 — это номер порта HTTP, а класса 6xx в HTTP нет.",
+    ref: "Итоговый тест №26 / Протокол HTTP.pptx слайды 22–27"
+  },
+  {
+    id: "fin_27", topic: 7, source: "final", type: "single", trap: false,
+    question: "Что является обязательным элементом в HTTP-сообщениях?",
+    options: ["Параметры отображения", "Заголовки", "Тело сообщения", "Стартовая строка"],
+    answer: 3,
+    explanation: "Заголовки и тело сообщения в HTTP могут отсутствовать (напр., в HTTP/0.9), но стартовая строка является обязательным элементом.",
+    ref: "Итоговый тест №27 / Протокол HTTP.pptx слайд 12"
+  },
+  {
+    id: "fin_28", topic: 7, source: "final", type: "multi", trap: false,
+    question: "Отметьте всё программное обеспечение, которое обеспечивает работу HTTP.",
+    options: ["Клиенты", "Серверы", "Прокси", "NAT", "Маршрутизаторы"],
+    answer: [0, 1, 2],
+    explanation: "Слайд 10 «Протокол HTTP.pptx»: всё ПО для работы с HTTP делится на 3 категории — Серверы, Клиенты и Прокси.",
+    ref: "Итоговый тест №28 / Протокол HTTP.pptx слайд 10"
+  },
+  {
+    id: "fin_29", topic: 7, source: "final", type: "single", trap: false,
+    question: "Возможно ли в добавлять в заголовки сообщений протокола HTTP собственные заголовки?",
+    options: [
+      "Да, это возможно",
+      "Нет, это запрещено стандартом",
+      "Нет, таким сообщениям не гарантируется доставка",
+      "Только при использовании localhost"
+    ],
+    answer: 0,
+    explanation: "Одно из достоинств HTTP — расширяемость: можно внедрять собственные заголовки, незнакомые заголовки другие клиенты/серверы просто игнорируют.",
+    ref: "Итоговый тест №29 / Протокол HTTP.pptx слайд 6"
+  },
+  {
+    id: "fin_30", topic: 7, source: "final", type: "single", trap: true,
+    question: "Что является разделителем в протоколе HTTP между заголовком и телом сообщения?",
+    options: ["CRLF", "Пустая строка", "Строка из пробелов", "тег <body>"],
+    answer: 1,
+    explanation: "ЛОВУШКА! Не отмечай CRLF — в тесте и в слайдах Протокол HTTP.pptx (слайды 12, 28) правильный ответ именно «Пустая строка».",
+    ref: "Итоговый тест №30 / Протокол HTTP.pptx слайд 12, 28"
+  },
+  {
+    id: "fin_31", topic: 7, source: "final", type: "multi", trap: false,
+    question: "Что можно указать в запросе клиента, который использует протокол HTTP?",
+    options: ["Метод", "URI", "Кодировку", "Формат", "MAC"],
+    answer: [0, 1, 2, 3],
+    explanation: "По слайдам 4 и 13 Протокол HTTP.pptx: в запросе указываются метод, URI, а также параметры представления ресурса (формат, кодировка, язык). MAC-адрес относится к канальному уровню.",
+    ref: "Итоговый тест №31 / Протокол HTTP.pptx слайды 4, 13"
+  },
+  {
+    id: "fin_32", topic: 7, source: "final", type: "text", trap: false,
+    question: "Укажите номер порта, на котором работает протокол HTTP.",
+    answer: ["80"],
+    explanation: "Стандартный порт протокола HTTP — 80 (TCP).",
+    ref: "Итоговый тест №32 / Протокол HTTP.pptx слайд 3"
+  },
+  {
+    id: "fin_33", topic: 7, source: "final", type: "single", trap: false,
+    question: "К какому уровню модели ISO/OSI относится протокол HTTP?",
+    options: ["Прикладной", "Сетевой", "Сеансовый", "Физический", "Канальный"],
+    answer: 0,
+    explanation: "HTTP — протокол Прикладного уровня.",
+    ref: "Итоговый тест №33 / Протокол HTTP.pptx слайд 2–3"
+  },
+  {
+    id: "fin_34", topic: 1, source: "final", type: "single", trap: true,
+    question: "С какого уровня модели ISO/OSI осуществляется отправка данных в сеть?",
+    options: ["Транспортный", "Физический", "Сеансовый", "Сетевой", "Представительский"],
+    answer: 1,
+    explanation: "Непосредственно в физическую среду передачи (кабель/сигнал) данные уходят с Физического уровня. (Не путать с границей АО/ПО на Канальном и точкой взаимодействия программ с сетью на Сеансовом!)",
+    ref: "Итоговый тест №34 / Глава 1.2"
+  },
+  {
+    id: "fin_35", topic: 5, source: "final", type: "single", trap: false,
+    question: "В каком файле хранится следующая запись \"127.0.0.1 Localhost\"?",
+    options: ["Hosts", "WS2_32.lib", "Kernel32.dll", "DHCP", "Winsock2.h"],
+    answer: 0,
+    explanation: "В Windows файл hosts расположен в %systemroot%\\system32\\drivers\\etc\\hosts и после установки содержит запись 127.0.0.1 localhost.",
+    ref: "Итоговый тест №35 / Domain Name System.docx"
+  },
+  {
+    id: "fin_36", topic: 5, source: "final", type: "text", trap: false,
+    question: "Как называется DNS запись, которое связывает имя почтового домена с именем хоста?",
+    answer: ["MX"],
+    explanation: "MX (Mail Exchanger) — ресурсная запись DNS, указывающая почтовый сервер домена и его приоритет.",
+    ref: "Итоговый тест №36 / DNS.pptx слайд 14"
+  },
+  {
+    id: "fin_37", topic: 5, source: "final", type: "text", trap: false,
+    question: "Как называется запись DNS, которая связывает доменное имя и IP-адрес?",
+    answer: ["A"],
+    explanation: "A (Host Address) — ресурсная запись DNS, отображающая доменное имя узла на IPv4-адрес (для IPv6 используется AAAA).",
+    ref: "Итоговый тест №37 / DNS.pptx слайд 13"
+  },
+  {
+    id: "fin_38", topic: 5, source: "final", type: "text", trap: true,
+    question: "Сколько физически корневых DNS-серверов содержат информацию о доменах верхнего уровня?",
+    answer: ["13"],
+    explanation: "ЛОВУШКА! В тесте Шимана ответ строго «13» (обозначаются буквами от A до M из-за лимита UDP-пакета 512 байт). В реальности за этими 13 логическими именами/адресами работают сотни (190 в методичке, >1800 сегодня) anycast-зеркал, а в Главе 2 была опечатка «15».",
+    ref: "Итоговый тест №38 / Domain Name System.docx"
+  },
+  {
+    id: "fin_39", topic: 5, source: "final", type: "single", trap: false,
+    question: "Какая организация обеспечивает управление всем адресным пространством Internet?",
+    options: ["ICANN", "IETF", "ISOC", "ISTF", "IRTF"],
+    answer: 0,
+    explanation: "ICANN (Internet Corporation for Assigned Names and Numbers) управляет адресным пространством Internet (IP и доменами). IETF отвечает за протоколы и RFC.",
+    ref: "Итоговый тест №39 / Domain Name System.docx"
+  },
+  {
+    id: "fin_40", topic: 3, source: "final", type: "single", trap: true,
+    question: "Сколько можно осуществить транзакций с помощью функции CallNamedPipe?",
+    options: ["1", "10", "Бесконечно", "Сколько укажет пользователь", "Сколько в цикле напишем, столько и передаст"],
+    answer: 0,
+    explanation: "CallNamedPipe устанавливает связь с каналом, пересылает одно сообщение, получает один ответ и сразу разрывает связь — то есть ровно 1 транзакция.",
+    ref: "Итоговый тест №40 / Глава 4.6"
+  },
+  {
+    id: "fin_41", topic: 3, source: "final", type: "single", trap: true,
+    question: "Сколько можно осуществить транзакций с помощью функции TrasactNamedPipe?",
+    options: ["1", "10", "Сколько укажет пользователь", "Бесконечно", "Сколько в цикле напишем, столько и передаст"],
+    answer: 0,
+    explanation: "Функция TransactNamedPipe (в тесте опечатка TrasactNamedPipe) объединяет запись и чтение в одну операцию (1 транзакция за вызов).",
+    ref: "Итоговый тест №41 / Глава 4.6"
+  },
+  {
+    id: "fin_42", topic: 3, source: "final", type: "text", trap: true,
+    question: "Какой максимальный размер сообщения в байтах можно передать на несколько серверов с одинаковым именем по MailSlot?",
+    answer: ["425"],
+    explanation: "По Главе 5.2 и ключам обоих тестов Шимана — строго 425 байт (в современной документации MSDN — 424 байта). Пиши 425!",
+    ref: "Итоговый тест №42 / Первый тест №12 / Глава 5.2"
+  },
+  {
+    id: "fin_43", topic: 3, source: "final", type: "multi", trap: false,
+    question: "Какие характеристики каналов передачи данных характерны для MailSlot?",
+    options: ["Дуплексные", "Полудуплексные", "Синхронные", "Асинхронные", "Итеративные"],
+    answer: [1, 2, 3],
+    explanation: "Mailslot однонаправлен (от клиента к серверу), поэтому бывает только полудуплексным; обмен может быть синхронным и асинхронным.",
+    ref: "Итоговый тест №43 / Глава 5.2"
+  },
+  {
+    id: "fin_44", topic: 3, source: "final", type: "multi", trap: false,
+    question: "Какие бывают именованные каналы (Named Pipe)?",
+    options: ["Дуплексные", "Полудуплексные", "Синхронные", "Асинхронные", "Итеративные"],
+    answer: [0, 1, 2, 3],
+    explanation: "Именованные каналы бывают дуплексными и полудуплексными, а обмен данными может быть синхронным и асинхронным.",
+    ref: "Итоговый тест №44 / Глава 4.2"
+  },
+  {
+    id: "fin_45", topic: 3, source: "final", type: "multi", trap: true,
+    question: "Что относится к IPC-механизмам?",
+    options: ["Named Pipe", "Mailslot", "RPC", "Mixminion"],
+    answer: [0, 1],
+    explanation: "В курсе ПСП (Главы 4 и 5) как IPC-механизмы Windows для локальной сети рассматриваются Named Pipe и Mailslot. RPC и Mixminion в этом вопросе не отмечать.",
+    ref: "Итоговый тест №45 / Главы 4 и 5"
+  },
+  {
+    id: "fin_46", topic: 7, source: "final", type: "single", trap: false,
+    question: "[Вопрос с картинкой из теста: клиент за столиком и официант с подносом — метафора архитектуры запрос-ответ] К какой теме относится изображение?",
+    options: ["Протокол HTTP", "DHCP", "DNS", "Named Pipe", "Mailslot"],
+    answer: 0,
+    explanation: "В презентации к тесту эта иллюстрация модели клиент-сервер относилась к теме «Протокол HTTP».",
+    ref: "Итоговый тест №46"
+  },
+  {
+    id: "fin_47", topic: 4, source: "final", type: "single", trap: false,
+    question: "[Вопрос с картинкой из теста: комикс/диаграмма диалога получения адреса узлом] Какой процесс показан на рисунке?",
+    options: ["DNS", "DHCP", "Протокол HTTP", "Параллельный сервер"],
+    answer: 1,
+    explanation: "Иллюстрация 4-шагового процесса получения IP-адреса и настроек клиентом (DORA) относится к теме «DHCP».",
+    ref: "Итоговый тест №47"
+  },
+  {
+    id: "fin_48", topic: 1, source: "final", type: "text", trap: false,
+    question: "Максимальный размер пакета Ethernet в байтах",
+    answer: ["1500"],
+    explanation: "Максимальная единица передачи данных (MTU) в Ethernet — 1500 байт (при максимальной длине всего кадра 1518 байт).",
+    ref: "Итоговый тест №48 / Первый тест №16 / Глава 2.3"
+  },
+  {
+    id: "fin_49", topic: 1, source: "final", type: "single", trap: true,
+    question: "Поясните понятие сетевой порт",
+    options: [
+      "Процесс, получающий данные с помощью Транспортного уровня, идентифицируется номером",
+      "Процесс, получающий и отправляющий данные с помощью Транспортного уровня, идентифицируется номером",
+      "Процесс, не получающий и не отправляющий данные с помощью Транспортного уровня, идентифицируется номером",
+      "Процесс, получающий или отправляющий данные с помощью Транспортного уровня, идентифицируется номером",
+      "Процесс, отправляющий данные с помощью Транспортного уровня, идентифицируется номером"
+    ],
+    answer: 3,
+    explanation: "Обрати внимание на союз «ИЛИ»! Дословно из Главы 2.5: «Процесс, получающий или отправляющий данные с помощью Транспортного уровня, идентифицируется номером».",
+    ref: "Итоговый тест №49 / Первый тест №4 / Глава 2.5"
+  },
+  {
+    id: "fin_50", topic: 2, source: "final", type: "single", trap: false,
+    question: "Какой функцией можно создать сокет?",
+    options: ["CreateNewSocket", "CreateSocket", "NewSocket", "Socket", "Сокет"],
+    answer: 3,
+    explanation: "Сокет создаётся функцией socket(af, type, protocol).",
+    ref: "Итоговый тест №50 / Первый тест №3 / Глава 3.7"
+  },
+  {
+    id: "fin_51", topic: 2, source: "final", type: "single", trap: false,
+    question: "Что является результатом функции accept?",
+    options: [
+      "передача пакета",
+      "новый сокет",
+      "подключение клиента",
+      "количество принятых байт",
+      "перевод сокета в режим прослушивания"
+    ],
+    answer: 1,
+    explanation: "Функция accept на стороне сервера возвращает дескриптор нового сокета, через который далее ведётся обмен с подключившимся клиентом.",
+    ref: "Итоговый тест №51 / Первый тест №17 / Глава 3.10"
+  },
+  {
+    id: "fin_52", topic: 3, source: "final", type: "single", trap: false,
+    question: "Что соответствует определению \"Объект ядра операционной системы, позволяющий передавать данные в одной направлении от клиента к серверу\"?",
+    options: ["Broadcast", "NamedPipe", "Socket", "Mailslot", "RPC"],
+    answer: 3,
+    explanation: "Mailslot (почтовый ящик) — объект ядра ОС Windows для однонаправленной передачи сообщений от клиента к серверу.",
+    ref: "Итоговый тест №52 / Первый тест №10 / Глава 5.2"
+  },
+  {
+    id: "fin_53", topic: 3, source: "final", type: "single", trap: true,
+    question: "Что можно передавать с помощью интерфейса NamedPipe?",
+    options: [
+      "сообщения, пакеты, транзакции",
+      "сообщения, транзакции",
+      "сообщения, пакеты",
+      "пакеты, транзакции"
+    ],
+    answer: 0,
+    explanation: "В обоих тестах Шимана верный ответ именно «сообщения, пакеты, транзакции».",
+    ref: "Итоговый тест №53 / Первый тест №11"
+  },
+  {
+    id: "fin_54", topic: 2, source: "final", type: "single", trap: false,
+    question: "Что является результатом функции WSACleanUp?",
+    options: [
+      "Очистка памяти компьютера",
+      "Закрытие работы с сокетами",
+      "Освобождение памяти компьютера от библиотеки",
+      "Очистка библиотеки"
+    ],
+    answer: 2,
+    explanation: "WSACleanup завершает работу с динамической библиотекой WS2_32.DLL и освобождает связанные ресурсы (в тесте: «Освобождение памяти компьютера от библиотеки»).",
+    ref: "Итоговый тест №54 / Глава 3.6"
+  },
+
+  // ================= ПЕРВЫЙ ТЕСТ ШИМАНА — 9 УНИКАЛЬНЫХ ВОПРОСОВ (source: 'first') =================
+  {
+    id: "fst_01", topic: 1, source: "first", type: "text", trap: false,
+    question: "Какая длина Ethernet MAC-адреса? (указать только число)",
+    answer: ["48"],
+    explanation: "Ethernet MAC-адрес имеет длину 48 бит (6 байт): первые 24 бита — код производителя, вторые 24 бита — номер платы.",
+    ref: "Первый тест №1 / Глава 2.3, 2.4"
+  },
+  {
+    id: "fst_05", topic: 1, source: "first", type: "single", trap: true,
+    question: "На каком уровне модели OSI/ISO проходит граница между аппаратным и программным обеспечением ?",
+    options: ["Физический", "Сеансовый", "Сетевой", "Канальный"],
+    answer: 3,
+    explanation: "В Главе 1.2 на схеме граница ОС проходит по Канальному уровню: подуровень MAC реализуется аппаратно сетевым адаптером, а подуровень LLC — программно (драйвером ОС).",
+    ref: "Первый тест №5 / Глава 1.2"
+  },
+  {
+    id: "fst_06", topic: 1, source: "first", type: "single", trap: true,
+    question: "Что относится к понятию \"Хост\" ?",
+    options: [
+      "устройство имеющее сетевой адаптер",
+      "устройство имеющее IP-адрес",
+      "компьютер",
+      "устройство в сети Internet"
+    ],
+    answer: 0,
+    explanation: "ЛОВУШКА ТЕСТА ШИМАНА! Хотя в Главе 2.4 сказано «все устройства, имеющие IP-адрес», в Первом тесте правильным засчитан вариант «устройство имеющее сетевой адаптер»!",
+    ref: "Первый тест №6"
+  },
+  {
+    id: "fst_07", topic: 1, source: "first", type: "single", trap: false,
+    question: "Чему соответствует определение \"Программное обеспечение реализующий подуровень LLC канального уровня\"?",
+    options: ["Кадр", "DNS", "Драйвер", "DHCP"],
+    answer: 2,
+    explanation: "По Главе 1.2 подуровень LLC канального уровня реализован в виде драйвера, установленного в ОС.",
+    ref: "Первый тест №7 / Глава 1.2"
+  },
+  {
+    id: "fst_09", topic: 1, source: "first", type: "single", trap: true,
+    question: "Что такое сетевая служба?",
+    options: [
+      "Программная реализация протоколов сетевого уровня",
+      "Процессы запущенные на устройстве",
+      "Программная обеспечение IP адресов",
+      "Программная обеспечение маршрутизации пакетов в сети"
+    ],
+    answer: 0,
+    explanation: "ЛОВУШКА ТЕСТА ШИМАНА! В Главе 2.8 написано «прикладного уровня», но в тесте варианта прикладного не было — правильным ключом отмечено «Программная реализация протоколов сетевого уровня».",
+    ref: "Первый тест №9"
+  },
+  {
+    id: "fst_14", topic: 1, source: "first", type: "single", trap: false,
+    question: "Сколько уровней в семиуровневой модели ISO/OSI?",
+    options: ["4", "7", "3", "5"],
+    answer: 1,
+    explanation: "В модели ISO/OSI 7 уровней.",
+    ref: "Первый тест №14 / Глава 1.2"
+  },
+  {
+    id: "fst_15", topic: 1, source: "first", type: "single", trap: false,
+    question: "Какая организация поддерживает сетевые протоколы Internet?",
+    options: [
+      "ISOC - Internet Society",
+      "IRTF - Internet Research Task Force",
+      "IAB - Internet Architecture Board",
+      "ISTF - Internet Societal Task Force",
+      "IETF - Internet Engineering Task Force"
+    ],
+    answer: 4,
+    explanation: "По Главе 2.1 наиболее важной организацией, поддерживающей протоколы и документы RFC, является IETF.",
+    ref: "Первый тест №15 / Глава 2.1"
+  },
+  {
+    id: "fst_18", topic: 1, source: "first", type: "single", trap: false,
+    question: "Сколько уровней в модели TCP/IP?",
+    options: ["4", "7", "3", "5"],
+    answer: 0,
+    explanation: "Модель TCP/IP четырёхуровневая: Уровень доступа к сети, Межсетевой, Транспортный, Прикладной.",
+    ref: "Первый тест №18 / Глава 2.2"
+  },
+  {
+    id: "fst_19", topic: 1, source: "first", type: "single", trap: true,
+    question: "Какое из свойств не относится к ненадежным протоколам?",
+    options: [
+      "отсутствие механизмов обеспечения надежности",
+      "отсутствие обработки соединений",
+      "отсутствие буферизации",
+      "UDP содержит средства, позволяющие разбивать сообщение на несколько пакетов"
+    ],
+    answer: 3,
+    explanation: "Ловушка на «не относится»! По Главе 2.5 UDP НЕ содержит средств, позволяющих разбивать сообщение на несколько пакетов — это ложится на прикладную программу.",
+    ref: "Первый тест №19 / Глава 2.5"
+  },
+
+  // ================= ДОПОЛНИТЕЛЬНЫЕ ВОПРОСЫ ПО МАТЕРИАЛАМ (source: 'extra') =================
+  // Тема 1
+  {
+    id: "ext_01", topic: 1, source: "extra", type: "single", trap: false,
+    question: "Какой уровень ISO/OSI является точкой взаимодействия программ и компьютерной сети (по Главе 1.2)?",
+    options: ["Физический", "Канальный", "Сетевой", "Сеансовый", "Прикладной"],
+    answer: 3,
+    explanation: "В Главе 1.2 прямо указано: «Сеансовый уровень — это точка взаимодействия программ и компьютерной сети».",
+    ref: "Глава 1.2"
+  },
+  {
+    id: "ext_02", topic: 1, source: "extra", type: "single", trap: false,
+    question: "Какой протокол Межсетевого уровня отвечает за динамическое преобразование IP-адреса в MAC-адрес?",
+    options: ["ICMP", "ARP", "RARP", "IGMP", "DHCP"],
+    answer: 1,
+    explanation: "ARP (Address Resolution Protocol, RFC 826) проецирует 32-битные IP-адреса в 48-битные MAC-адреса.",
+    ref: "Глава 2.4"
+  },
+  {
+    id: "ext_03", topic: 1, source: "extra", type: "single", trap: false,
+    question: "Какой протокол используют утилиты ping и tracert для проверки достижимости и маршрута?",
+    options: ["ARP", "TCP", "ICMP", "IGMP"],
+    answer: 2,
+    explanation: "Утилиты ping и tracert работают поверх протокола ICMP (RFC 792).",
+    ref: "Глава 2.4, 2.9"
+  },
+  {
+    id: "ext_04", topic: 1, source: "extra", type: "multi", trap: false,
+    question: "Какие диапазоны IPv4-адресов зарезервированы для частных сетей (RFC 1918 / 1597)?",
+    options: [
+      "10.0.0.0 – 10.255.255.255",
+      "172.16.0.0 – 172.31.255.255",
+      "192.168.0.0 – 192.168.255.255",
+      "127.0.0.0 – 127.255.255.255",
+      "169.254.0.0 – 169.254.255.255"
+    ],
+    answer: [0, 1, 2],
+    explanation: "Частные диапазоны классов A, B и C (NAT.docx и Глава 2.4): 10/8, 172.16/12, 192.168/16. Диапазон 127.n.n.n — loopback.",
+    ref: "Глава 2.4 / NAT.docx"
+  },
+  {
+    id: "ext_05", topic: 1, source: "extra", type: "text", trap: false,
+    question: "Сколько бит занимает IP-адрес в протоколе IPv6? (указать число)",
+    answer: ["128"],
+    explanation: "Главное отличие IPv6 — 128-битный адрес вместо 32-битного в IPv4.",
+    ref: "Глава 2.4"
+  },
+  {
+    id: "ext_06", topic: 1, source: "extra", type: "single", trap: false,
+    question: "Как вычисляется адрес сети из IP-адреса и маски подсети в бесклассовой модели CIDR?",
+    options: [
+      "Побитовым И (конъюнкцией)",
+      "Побитовым ИЛИ (дизъюнкцией)",
+      "Исключающим ИЛИ (XOR)",
+      "Сложением по модулю 256"
+    ],
+    answer: 0,
+    explanation: "Вычисление адреса сети выполняется операцией логического И (конъюнкции) между IP-адресом и маской подсети.",
+    ref: "Глава 2.4"
+  },
+  {
+    id: "ext_07", topic: 1, source: "extra", type: "single", trap: false,
+    question: "К какой группе портов по классификации IANA относятся порты базовых служб (0–1023)?",
+    options: [
+      "Хорошо известные (well-known)",
+      "Зарегистрированные (registered)",
+      "Динамические / эфемерные (dynamic)",
+      "Системно-закрытые"
+    ],
+    answer: 0,
+    explanation: "0–1023 — хорошо известные, 1024–49151 — зарегистрированные, 49152–65535 — динамические (эфемерные).",
+    ref: "Глава 2.5"
+  },
+  {
+    id: "ext_08", topic: 1, source: "extra", type: "single", trap: false,
+    question: "Какая утилита Windows позволяет посмотреть текущие TCP/IP-соединения и занятые на компьютере порты?",
+    options: ["ipconfig", "netstat", "tracert", "arp", "nbtstat"],
+    answer: 1,
+    explanation: "Утилита netstat (например, netstat -a) показывает активные соединения и прослушиваемые порты.",
+    ref: "Глава 2.9 / Вопросы ко 2-й и 3-й лаб"
+  },
+  {
+    id: "ext_09", topic: 1, source: "extra", type: "single", trap: false,
+    question: "Какая организация официально обладает правами на документы RFC и обеспечивает корпоративную базу для IETF?",
+    options: ["ISOC (Internet Society)", "ICANN", "IEEE", "ISO"],
+    answer: 0,
+    explanation: "По файлу «Лекция_ Http.doc»: правами на RFC обладает Общество Интернета (ISOC), а техническую разработку и публикацию ведёт IETF.",
+    ref: "Лекция_ Http.doc"
+  },
+  {
+    id: "ext_10", topic: 1, source: "extra", type: "single", trap: false,
+    question: "Можно ли на одном сервере одновременно открыть один и тот же номер порта для TCP-сервера и UDP-сервера?",
+    options: [
+      "Да, порты TCP и UDP независимы",
+      "Нет, номер порта глобально блокируется ОС",
+      "Только на интерфейсе localhost",
+      "Только для портов выше 49152"
+    ],
+    answer: 0,
+    explanation: "Глава 2.5 и Вопросы к 3-й лабе: «Следует помнить, что одни и те же номера портов могут быть использованы как для протокола UDP, так и для протокола TCP».",
+    ref: "Глава 2.5 / Вопросы к 3-й лаб"
+  },
+
+  // Тема 2: Winsock2
+  {
+    id: "ext_11", topic: 2, source: "extra", type: "single", trap: false,
+    question: "Какая динамическая библиотека содержит реализацию функций Windows Sockets 2 (Winsock2)?",
+    options: ["WS2_32.DLL", "KERNEL32.DLL", "WINSOCK.SYS", "USER32.DLL"],
+    answer: 0,
+    explanation: "В Winsock2 динамическая библиотека называется WS2_32.DLL, библиотека экспорта — WS2_32.LIB, заголовок — Winsock2.h.",
+    ref: "Глава 3.2"
+  },
+  {
+    id: "ext_12", topic: 2, source: "extra", type: "single", trap: false,
+    question: "Какая функция должна быть выполнена до вызова любых других функций Winsock2?",
+    options: ["WSAStartup", "socket", "bind", "WSAGetLastError"],
+    answer: 0,
+    explanation: "Инициализация библиотеки WS2_32.DLL выполняется функцией WSAStartup(MAKEWORD(2,0), &wsaData).",
+    ref: "Глава 3.5"
+  },
+  {
+    id: "ext_13", topic: 2, source: "extra", type: "single", trap: false,
+    question: "Какой тип сокета указывается при вызове socket() для работы по протоколу TCP и по протоколу UDP?",
+    options: [
+      "SOCK_STREAM для TCP и SOCK_DGRAM для UDP",
+      "SOCK_DGRAM для TCP и SOCK_STREAM для UDP",
+      "SOCK_RAW для TCP и SOCK_PACKET для UDP",
+      "SOCK_TCP для TCP и SOCK_UDP для UDP"
+    ],
+    answer: 0,
+    explanation: "SOCK_STREAM — сокет, ориентированный на поток (TCP); SOCK_DGRAM — сокет, ориентированный на сообщения (UDP).",
+    ref: "Глава 3.4, 3.7"
+  },
+  {
+    id: "ext_14", topic: 2, source: "extra", type: "single", trap: false,
+    question: "Какая функция переводит потоковый сокет сервера в режим ожидания подключений и задаёт длину очереди?",
+    options: ["listen", "bind", "accept", "connect"],
+    answer: 0,
+    explanation: "Функция listen(s, SOMAXCONN) переводит сокет в режим прослушивания (только для SOCK_STREAM).",
+    ref: "Глава 3.9"
+  },
+  {
+    id: "ext_15", topic: 2, source: "extra", type: "single", trap: false,
+    question: "Для чего предназначена функция htons в Winsock2?",
+    options: [
+      "Преобразование 16-битного номера порта из формата хоста в сетевой формат TCP/IP",
+      "Преобразование строкового IPv4-адреса в 32-битное число",
+      "Получение имени хоста по IP-адресу",
+      "Перевод сокета в неблокирующий режим"
+    ],
+    answer: 0,
+    explanation: "htons преобразует u_short (номер порта) в сетевой порядок байт (big-endian). Для строки IP в число служит inet_addr.",
+    ref: "Глава 3.8"
+  },
+  {
+    id: "ext_16", topic: 2, source: "extra", type: "single", trap: false,
+    question: "Какую опцию необходимо установить через setsockopt, чтобы сокет UDP мог отправлять широковещательные пакеты (INADDR_BROADCAST)?",
+    options: ["SO_BROADCAST", "SO_REUSEADDR", "SO_KEEPALIVE", "TCP_NODELAY"],
+    answer: 0,
+    explanation: "По умолчанию широковещательная рассылка в sendto запрещена; для разрешения устанавливается SO_BROADCAST через setsockopt.",
+    ref: "Глава 3.15"
+  },
+  {
+    id: "ext_17", topic: 2, source: "extra", type: "multi", trap: false,
+    question: "Какие функции Winsock2 являются специфичными для Windows (отсутствуют в стандартных сокетах BSD/POSIX)?",
+    options: ["TransmitFile", "TransmitPackets", "WSAStartup", "socket", "bind"],
+    answer: [0, 1, 2],
+    explanation: "TransmitFile, TransmitPackets и WSAStartup/WSACleanup — функции Windows (Winsock2), которых нет в классическом BSD-интерфейсе POSIX.",
+    ref: "Глава 3.13, 3.17"
+  },
+  {
+    id: "ext_18", topic: 2, source: "extra", type: "single", trap: false,
+    question: "Какой стандарт определяет переносимый интерфейс прикладных программ с ОС, на котором основан интерфейс сокетов?",
+    options: ["POSIX (IEEE 1003)", "IEEE 802.3", "RFC 5322", "XDR (RFC 1014)"],
+    answer: 0,
+    explanation: "Интерфейс сокетов описан в стандарте POSIX (IEEE 1003 / ISO/IEC 9945).",
+    ref: "Глава 2.7, 3.1"
+  },
+
+  // Тема 3: Named Pipe & Mailslot
+  {
+    id: "ext_19", topic: 3, source: "extra", type: "single", trap: false,
+    question: "В какой системной библиотеке Windows находятся функции интерфейсов Named Pipe и Mailslot?",
+    options: ["KERNEL32.DLL", "WS2_32.DLL", "ADVAPI32.DLL", "NTDLL.SYS"],
+    answer: 0,
+    explanation: "Оба IPC-механизма описаны в Windows.h и реализованы в библиотеке ядра KERNEL32.DLL.",
+    ref: "Глава 4.2, 5.2"
+  },
+  {
+    id: "ext_20", topic: 3, source: "extra", type: "single", trap: false,
+    question: "Какая функция позволяет скопировать данные из именованного канала (Named Pipe) в буфер, не извлекая их из канала?",
+    options: ["PeekNamedPipe", "ReadFile", "GetNamedPipeInfo", "WaitNamedPipe"],
+    answer: 0,
+    explanation: "PeekNamedPipe копирует данные без их извлечения из канала — их потом ещё можно прочитать через ReadFile.",
+    ref: "Глава 4.5"
+  },
+  {
+    id: "ext_21", topic: 3, source: "extra", type: "single", trap: false,
+    question: "Какая функция проверяет статические атрибуты именованного канала (размер буферов, макс. число экземпляров)?",
+    options: ["GetNamedPipeInfo", "GetNamedPipeHandleState", "SetNamedPipeHandleState", "ConnectNamedPipe"],
+    answer: 0,
+    explanation: "GetNamedPipeInfo возвращает статические характеристики канала; GetNamedPipeHandleState/SetNamedPipeHandleState работают с динамическими параметрами.",
+    ref: "Глава 4.7"
+  },
+  {
+    id: "ext_22", topic: 3, source: "extra", type: "single", trap: false,
+    question: "В каком формате клиент задаёт имя почтового ящика Mailslot, чтобы отправить сообщение всем одноимённым ящикам в первичном домене?",
+    options: [
+      "\\\\*\\mailslot\\имя",
+      "\\\\.\\mailslot\\имя",
+      "\\\\.\\pipe\\имя",
+      "\\\\localhost\\mailslot\\имя"
+    ],
+    answer: 0,
+    explanation: "Доменный формат \\\\domain\\mailslot\\xxxxx (или \\\\*\\mailslot\\xxxxx для первичного домена) рассылает сообщение всем ящикам в домене.",
+    ref: "Глава 5.3"
+  },
+  {
+    id: "ext_23", topic: 3, source: "extra", type: "single", trap: false,
+    question: "Когда в Named Pipe клиент и сервер обмениваются данными в виде потока (а не сообщений)?",
+    options: [
+      "Когда оба на одном компьютере и клиент открыл канал по локальному формату \\\\.\\pipe\\имя",
+      "Всегда по сети в локальной подсети",
+      "При использовании CallNamedPipe",
+      "Только при вызове SetMailslotInfo"
+    ],
+    answer: 0,
+    explanation: "По Главе 4.2 и 4.4: потоковый обмен возможен только если клиент локальный и использует локальный формат имени \\\\.\\pipe\\...; при сетевом формате обмен идёт сообщениями.",
+    ref: "Глава 4.2, 4.4"
+  },
+  {
+    id: "ext_24", topic: 3, source: "extra", type: "single", trap: false,
+    question: "Какая функция изменяет интервал ожидания поступления сообщения в почтовый ящик (Mailslot) на сервере?",
+    options: ["SetMailslotInfo", "GetMailslotInfo", "SetNamedPipeHandleState", "WaitNamedPipe"],
+    answer: 0,
+    explanation: "SetMailslotInfo (только на сервере) меняет таймаут ожидания функции ReadFile.",
+    ref: "Глава 5.7"
+  },
+
+  // Тема 4: DHCP
+  {
+    id: "ext_25", topic: 4, source: "extra", type: "single", trap: false,
+    question: "Расширением какого протокола является DHCP (с которым сохраняет обратную совместимость)?",
+    options: ["BOOTP", "RARP", "ARP", "TFTP"],
+    answer: 0,
+    explanation: "DHCP разработан как прямое расширение протокола BOOTP (RFC 951) и использует те же порты UDP 67/68.",
+    ref: "DHCP.docx"
+  },
+  {
+    id: "ext_26", topic: 4, source: "extra", type: "multi", trap: false,
+    question: "Какие 3 механизма выделения IP-адресов поддерживает протокол DHCP?",
+    options: ["Ручной", "Автоматический", "Динамический", "Итеративный", "Статистический"],
+    answer: [0, 1, 2],
+    explanation: "Ручное (привязка к MAC), автоматическое (постоянно из диапазона) и динамическое (выдача в аренду на срок).",
+    ref: "DHCP.docx"
+  },
+  {
+    id: "ext_27", topic: 4, source: "extra", type: "single", trap: false,
+    question: "Какое сообщение отправляет DHCP-клиент, если после получения DHCPACK он с помощью ARP обнаружил, что этот IP уже занят в сети?",
+    options: ["DHCPDECLINE", "DHCPRELEASE", "DHCPNACK", "DHCPINFORM"],
+    answer: 0,
+    explanation: "Обнаружив конфликт IP-адреса через ARP, клиент шлёт серверу DHCPDECLINE и ждёт не менее 10 секунд перед повтором.",
+    ref: "DHCP.docx"
+  },
+  {
+    id: "ext_28", topic: 4, source: "extra", type: "single", trap: false,
+    question: "Какое сообщение посылает клиент со статически настроенным IP-адресом, чтобы получить от DHCP только дополнительные параметры (DNS, шлюз)?",
+    options: ["DHCPINFORM", "DHCPDISCOVER", "DHCPREQUEST", "DHCPRELEASE"],
+    answer: 0,
+    explanation: "DHCPINFORM запрашивает только опции конфигурации без выделения IP-адреса; сервер отвечает DHCPACK.",
+    ref: "DHCP.docx / DHCP.pptx слайд 19"
+  },
+  {
+    id: "ext_29", topic: 4, source: "extra", type: "single", trap: false,
+    question: "Какое сообщение DHCP-сервер отправляет в ответ на DHCPDISCOVER, предлагая доступный IP-адрес?",
+    options: ["DHCPOFFER", "DHCPACK", "DHCPREQUEST", "DHCPNACK"],
+    answer: 0,
+    explanation: "Последовательность DORA: 1) Discover (клиент), 2) Offer (сервер предлагает), 3) Request (клиент выбирает), 4) Ack (сервер подтверждает).",
+    ref: "DHCP.docx"
+  },
+  {
+    id: "ext_30", topic: 4, source: "extra", type: "single", trap: false,
+    question: "Когда наступает первое состояние пролонгации аренды (RENEWING, T1) в DHCP?",
+    options: ["1/2 срока аренды", "7/8 срока аренды", "1/4 срока аренды", "3/4 срока аренды"],
+    answer: 0,
+    explanation: "T1 (RENEWING) — на 1/2 (50%) срока аренды; T2 (REBINDING) — на 7/8 (87.5%) срока.",
+    ref: "DHCP.docx / DHCP.pptx слайд 22"
+  },
+  {
+    id: "ext_31", topic: 4, source: "extra", type: "single", trap: true,
+    question: "Какое поле или опция в пакете DHCP определяет конкретный тип DHCP-сообщения (DHCPDISCOVER, DHCPOFFER и т.д.)?",
+    options: ["Опция 53", "Поле op", "Поле htype", "Поле xid"],
+    answer: 0,
+    explanation: "Поле op принимает только 2 значения (1=BOOTREQUEST, 2=BOOTREPLY). Конкретный тип DHCP-сообщения передаётся в опции 53!",
+    ref: "DHCP.pptx слайды 9, 19"
+  },
+  {
+    id: "ext_32", topic: 4, source: "extra", type: "single", trap: false,
+    question: "Чему равна длина стационарной (фиксированной) части заголовка DHCP и каково значение magic cookie в начале поля options?",
+    options: [
+      "236 байт; magic cookie 99, 130, 83, 99 (hex 63 82 53 63)",
+      "64 байта; magic cookie 00, 00, 00, 00",
+      "512 байт; magic cookie 255, 255, 255, 255",
+      "128 байт; magic cookie 127, 0, 0, 1"
+    ],
+    answer: 0,
+    explanation: "Стационарная часть заголовка DHCP = 236 байт; первые 4 байта поля options — magic cookie: 99, 130, 83, 99 (63 82 53 63 в hex).",
+    ref: "DHCP.docx / DHCP.pptx слайды 7, 18"
+  },
+  {
+    id: "ext_33", topic: 4, source: "extra", type: "single", trap: false,
+    question: "В какое поле заголовка DHCP сервер записывает предлагаемый или назначаемый клиенту IP-адрес?",
+    options: ["yiaddr", "ciaddr", "siaddr", "giaddr"],
+    answer: 0,
+    explanation: "yiaddr ('your' IP address) заполняет сервер; ciaddr — текущий IP клиента; siaddr — IP сервера; giaddr — IP ретранслятора.",
+    ref: "DHCP.docx / DHCP.pptx слайды 12–15"
+  },
+
+  // Тема 5: DNS
+  {
+    id: "ext_34", topic: 5, source: "extra", type: "single", trap: false,
+    question: "Какая ресурсная запись DNS используется для обратного преобразования IP-адреса в доменное имя в домене in-addr.arpa?",
+    options: ["PTR", "A", "CNAME", "NS"],
+    answer: 0,
+    explanation: "Записи типа PTR (Pointer) в зоне обратного просмотра (домен in-addr.arpa) преобразуют IP-адрес в имя узла.",
+    ref: "Domain Name System.docx / DNS.pptx слайд 12"
+  },
+  {
+    id: "ext_35", topic: 5, source: "extra", type: "single", trap: false,
+    question: "Какая ресурсная запись DNS позволяет сопоставить одному хосту несколько псевдонимов (отобразить одно имя на другое)?",
+    options: ["CNAME", "MX", "SRV", "SOA"],
+    answer: 0,
+    explanation: "CNAME (Canonical Name) задаёт псевдоним, ссылающийся на каноническое (реальное) доменное имя.",
+    ref: "Domain Name System.docx / DNS.pptx слайд 14"
+  },
+  {
+    id: "ext_36", topic: 5, source: "extra", type: "single", trap: false,
+    question: "Какая запись DNS указывает полномочный (авторитетный) DNS-сервер для домена или субдомена?",
+    options: ["NS", "SOA", "A", "PTR"],
+    answer: 0,
+    explanation: "NS (Name Server) определяет серверы имён, ответственные за домен/субдомен. SOA — начальная запись свойств зоны.",
+    ref: "DNS.pptx слайды 12, 14"
+  },
+  {
+    id: "ext_37", topic: 5, source: "extra", type: "single", trap: false,
+    question: "Какая запись DNS используется для поиска серверов служб (например, Active Directory: _ldap, _kerberos) с указанием протокола и порта?",
+    options: ["SRV", "SOA", "MX", "CNAME"],
+    answer: 0,
+    explanation: "SRV (Service Locator, RFC 2782) хранит протокол, приоритет, вес, порт и имя сервера службы.",
+    ref: "Domain Name System.docx / DNS.pptx слайд 15"
+  },
+  {
+    id: "ext_38", topic: 5, source: "extra", type: "single", trap: false,
+    question: "Чем рекурсивный запрос к DNS-серверу отличается от итеративного?",
+    options: [
+      "При рекурсивном сервер сам опрашивает другие DNS-серверы (итеративно) до получения окончательного ответа или ошибки",
+      "При рекурсивном клиент сам пошагово обходит корневой сервер, TLD и авторитетный сервер",
+      "При итеративном сервер всегда возвращает ошибку, если имени нет в кэше",
+      "Разницы нет — оба термина обозначают обратный просмотр"
+    ],
+    answer: 0,
+    explanation: "Обычный клиент шлёт локальному DNS-серверу рекурсивный запрос (требует окончательный ответ), а локальный сервер при промахе выполняет серию итеративных запросов к корневому и последующим серверам.",
+    ref: "Domain Name System.docx"
+  },
+  {
+    id: "ext_39", topic: 5, source: "extra", type: "single", trap: false,
+    question: "Какой флаг заголовка DNS-пакета показывает, что ответ получен от хранителя зоны (авторитетного сервера), а не из кэша?",
+    options: ["AA (Authoritative Answer)", "RA (Recursion Available)", "RD (Recursion Desired)", "TC (Truncation)"],
+    answer: 0,
+    explanation: "Бит AA = 1 означает авторитетный ответ; TC — сообщение урезано из-за лимита UDP 512 Б; RD/RA — флаги рекурсии.",
+    ref: "DNS.pptx слайды 20–23"
+  },
+  {
+    id: "ext_40", topic: 5, source: "extra", type: "single", trap: false,
+    question: "Какое значение поля RCODE в DNS-ответе означает, что запрашиваемого доменного имени не существует (NXDOMAIN)?",
+    options: ["RCODE = 3", "RCODE = 0", "RCODE = 1", "RCODE = 5"],
+    answer: 0,
+    explanation: "RCODE: 0 — нет ошибок, 1 — ошибка формата, 2 — сбой сервера, 3 — имени не существует (возвращает только авторитетный сервер!), 4 — не реализовано, 5 — отказ по политике.",
+    ref: "DNS.pptx слайды 25–26"
+  },
+  {
+    id: "ext_41", topic: 5, source: "extra", type: "single", trap: false,
+    question: "Каким ключом утилиты ipconfig можно просмотреть содержимое локального DNS-кэша (включая записи из hosts)?",
+    options: ["ipconfig /displaydns", "ipconfig /all", "ipconfig /release", "ipconfig /renew"],
+    answer: 0,
+    explanation: "Утилита ipconfig с ключом /displaydns выводит содержимое локального DNS-кэша Windows.",
+    ref: "Domain Name System.docx"
+  },
+  {
+    id: "ext_42", topic: 5, source: "extra", type: "single", trap: false,
+    question: "Какова максимальная длина полного доменного имени (FQDN) и максимальная длина одной метки (сегмента до точки)?",
+    options: ["255 байт (метка до 63 байт)", "512 байт (метка до 128 байт)", "64 байта (метка до 16 байт)", "998 байт (метка до 78 байт)"],
+    answer: 0,
+    explanation: "Максимальный размер FQDN — 255 байт, с ограничением в 63 байта на каждую метку.",
+    ref: "Domain Name System.docx"
+  },
+
+  // Тема 6: NAT, Firewall, Proxy, Remailer
+  {
+    id: "ext_43", topic: 6, source: "extra", type: "single", trap: false,
+    question: "Какая разновидность NAT отображает множество частных IP-адресов в один публичный IP, различая сессии по номерам портов?",
+    options: ["Перегруженный NAT (NAPT / PAT / маскарадинг)", "Статический NAT", "Динамический NAT (пул адресов 1:1)", "Обратный NAT"],
+    answer: 0,
+    explanation: "NAPT / PAT / NAT Overload / маскарадинг преобразует не только IP-адреса, но и номера портов транспортного уровня.",
+    ref: "NAT.docx, NAT.pptx слайд 7"
+  },
+  {
+    id: "ext_44", topic: 6, source: "extra", type: "single", trap: false,
+    question: "Какой тип современного брандмауэра объединяет пакетный фильтр, шлюз сеансового уровня и шлюз прикладного уровня?",
+    options: ["Stateful Packet Inspection (SPI)", "Простой пакетный фильтр", "Статический SNAT", "Proxy-туннель"],
+    answer: 0,
+    explanation: "SPI (Stateful Packet Inspection) работает одновременно на сетевом, сеансовом и прикладном уровнях и является стандартом де-факто.",
+    ref: "NAT.docx, NAT.pptx слайд 11"
+  },
+  {
+    id: "ext_45", topic: 6, source: "extra", type: "single", trap: false,
+    question: "Какой вид прокси-сервера принимает запросы из внешней сети и распределяет/проксирует их к внутренним веб-серверам?",
+    options: ["Обратный прокси (Reverse proxy)", "Прозрачный прокси", "Открытый прокси", "Искажающий прокси"],
+    answer: 0,
+    explanation: "Обратный прокси ретранслирует запросы из внешней сети на внутренние серверы (для балансировки и защиты), а прозрачный неявно перехватывает трафик локальных клиентов.",
+    ref: "NAT.docx"
+  },
+  {
+    id: "ext_46", topic: 6, source: "extra", type: "single", trap: false,
+    question: "Какой стандарт 3-го поколения анонимной пересылки почты использует «перемешанные сети» (mix network) и блоки SURB?",
+    options: ["Mixminion", "SMTP", "POP3", "NAT-T"],
+    answer: 0,
+    explanation: "Mixminion — протокол анонимной пересылки почты через цепочку «микс-серверов» с многослойным шифрованием и технологией SURB.",
+    ref: "NAT.docx, NAT.pptx слайд 14"
+  },
+  {
+    id: "ext_47", topic: 6, source: "extra", type: "single", trap: false,
+    question: "Какая техника позволяет протоколу IPSec работать через устройство NAT, оборачивая защищённые пакеты в заголовок UDP?",
+    options: ["NAT Traversal (NAT-T)", "DNAT", "ARP-proxy", "HTTP-туннель"],
+    answer: 0,
+    explanation: "Чистый IPSec не проходит через NAT из-за проверки целостности IP-заголовков; протокол NAT-T инкапсулирует трафик IPSec в UDP.",
+    ref: "NAT.docx"
+  },
+
+  // Тема 7: HTTP
+  {
+    id: "ext_48", topic: 7, source: "extra", type: "multi", trap: false,
+    question: "Какие два метода обязан поддерживать каждый HTTP-сервер?",
+    options: ["GET", "HEAD", "POST", "PUT", "DELETE"],
+    answer: [0, 1],
+    explanation: "По слайду 15 «Протокол HTTP.pptx»: каждый сервер обязан поддерживать как минимум методы GET и HEAD.",
+    ref: "Протокол HTTP.pptx слайд 15"
+  },
+  {
+    id: "ext_49", topic: 7, source: "extra", type: "single", trap: false,
+    question: "Какой метод HTTP НЕ считается идемпотентным (повторный вызов меняет состояние / создаёт дубль)?",
+    options: ["POST", "GET", "HEAD", "PUT"],
+    answer: 0,
+    explanation: "GET, HEAD и PUT считаются идемпотентными, а POST — не идемпотентен (например, повторная отправка формы создаст ещё один комментарий).",
+    ref: "Протокол HTTP.pptx слайды 17–20"
+  },
+  {
+    id: "ext_50", topic: 7, source: "extra", type: "single", trap: false,
+    question: "Какое главное нововведение появилось в протоколе HTTP/1.1 (RFC 2616, 1999 г.) по сравнению с HTTP/1.0?",
+    options: [
+      "Режим постоянного TCP-соединения (Keep-Alive) по умолчанию и обязательный заголовок Host",
+      "Переход на транспортный протокол UDP",
+      "Бинарное сжатие всех заголовков",
+      "Отмена кодов состояния 4xx"
+    ],
+    answer: 0,
+    explanation: "В HTTP/1.1 TCP-соединение остаётся открытым по умолчанию для нескольких запросов (конвейеризация), а заголовок Host позволил удобно делать виртуальный хостинг.",
+    ref: "Протокол HTTP.pptx слайд 11 / Лекция_ Http.doc"
+  },
+  {
+    id: "ext_51", topic: 7, source: "extra", type: "single", trap: false,
+    question: "Какой код состояния возвращает HTTP-сервер при успешной передаче только запрошенного фрагмента файла (заголовок Range)?",
+    options: ["206 Partial Content", "201 Created", "204 No Content", "301 Moved Permanently", "416 Range Not Satisfiable"],
+    answer: 0,
+    explanation: "При докачке с заголовком Range сервер отвечает 206 Partial Content (и указывает Content-Range). 416 возвращается, если диапазон некорректен/выходит за пределы.",
+    ref: "Протокол HTTP.pptx слайды 34–36"
+  },
+  {
+    id: "ext_52", topic: 7, source: "extra", type: "single", trap: false,
+    question: "Какой код состояния возвращает HTTP-сервер, если метод клиенту известен (например, PUT), но не применим к данному ресурсу?",
+    options: ["405 Method Not Allowed", "501 Not Implemented", "403 Access Forbidden", "404 Not Found"],
+    answer: 0,
+    explanation: "Если метод серверу вообще неизвестен — 501 (Not Implemented). Если известен, но запрещён для данного ресурса — 405 (Method Not Allowed).",
+    ref: "Протокол HTTP.pptx слайд 15"
+  },
+  {
+    id: "ext_53", topic: 7, source: "extra", type: "single", trap: false,
+    question: "С помощью какого механизма HTTP поддерживает авторизованные сессии пользователей при том, что сам протокол не сохраняет состояния (stateless)?",
+    options: ["Cookies", "Флаг AA в заголовке", "Порт 68", "Опция 53"],
+    answer: 0,
+    explanation: "Сам HTTP stateless, поэтому для сохранения сессии (даже после перезагрузки) применяются cookies.",
+    ref: "Протокол HTTP.pptx слайд 5, 37"
+  },
+
+  // Тема 8: Формат сообщений Internet (RFC 5322)
+  {
+    id: "ext_54", topic: 8, source: "extra", type: "single", trap: false,
+    question: "Какая кодировка и какой диапазон кодов символов используются в сообщениях по стандарту RFC 5322?",
+    options: ["US-ASCII, коды 1–127", "Windows-1251, коды 0–255", "UTF-8, любые коды", "EBCDIC, коды 32–255"],
+    answer: 0,
+    explanation: "Сообщения RFC 5322 включают символы с десятичными кодами от 1 до 127 в кодировке US-ASCII.",
+    ref: "формат сообщений интернет.ppt / Форматы сообщений.doc"
+  },
+  {
+    id: "ext_55", topic: 8, source: "extra", type: "multi", trap: false,
+    question: "Какие два поля заголовка по RFC 5322 являются единственными строго обязательными (минимум 1, максимум 1) в каждом сообщении?",
+    options: ["Date (orig-date)", "From", "Subject", "To", "Message-ID"],
+    answer: [0, 1],
+    explanation: "По таблице полей RFC 5322 (слайд «Определения полей») минимум 1 и максимум 1 имеют только orig-date (Date) и from (From).",
+    ref: "формат сообщений интернет.ppt"
+  },
+  {
+    id: "ext_56", topic: 8, source: "extra", type: "text", trap: false,
+    question: "Как называется процесс обратного преобразования фальцованного многострочного поля заголовка в однострочное?",
+    answer: ["расфальцовка"],
+    explanation: "Расфальцовка (unfolding) выполняется удалением последовательностей CRLF, непосредственно за которыми идут пробельные символы (WSP).",
+    ref: "формат сообщений интернет.ppt"
+  },
+  {
+    id: "ext_57", topic: 8, source: "extra", type: "single", trap: false,
+    question: "Чем в структурированных полях заголовков RFC 5322 выделяются комментарии и с помощью какого символа выполняется квотирование?",
+    options: [
+      "Комментарии в круглых скобках (...), квотирование символом \\",
+      "Комментарии //, квотирование одинарной кавычкой",
+      "Комментарии /*...*/, квотирование %",
+      "Комментарии #..., квотирование &"
+    ],
+    answer: 0,
+    explanation: "В RFC 5322 comment = \"(\" ... \")\", а quoted-pair начинается с обратной косой черты \"\\\".",
+    ref: "формат сообщений интернет.ppt / Форматы сообщений.doc"
+  },
+
+  // Тема 9: RPC, XML-RPC, SOAP
+  {
+    id: "ext_58", topic: 9, source: "extra", type: "single", trap: false,
+    question: "Какой стандарт кодирования данных и какая служебная программа регистрации портов (порт 111) используются в Sun RPC?",
+    options: ["Стандарт XDR и PortMapper (порт 111)", "Стандарт JSON и DNS (порт 53)", "Стандарт ASN.1 и SNMP (порт 161)", "Стандарт HTML и HTTP (порт 80)"],
+    answer: 0,
+    explanation: "В Sun RPC параметры кодируются в формат XDR (RFC 1014), а соответствие удалённых процедур динамическим портам ведёт PortMapper на порту 111.",
+    ref: "Глава 2.7"
+  },
+  {
+    id: "ext_59", topic: 9, source: "extra", type: "single", trap: false,
+    question: "Как различается порядок байт на архитектурах Intel и SPARC при передаче данных в RPC?",
+    options: [
+      "Intel — остроконечный (little-endian), SPARC — тупоконечный (big-endian)",
+      "Intel — тупоконечный (big-endian), SPARC — остроконечный (little-endian)",
+      "Обе используют одинаковый порядок байт",
+      "Intel использует EBCDIC, SPARC — ASCII"
+    ],
+    answer: 0,
+    explanation: "По слайду 14 rpc.pptx: формат Intel — остроконечный (little-endian), формат SPARC — тупоконечный (big-endian).",
+    ref: "rpc.pptx слайд 14"
+  },
+  {
+    id: "ext_60", topic: 9, source: "extra", type: "multi", trap: false,
+    question: "Какие возможности отличают SOAP от XML-RPC (присутствуют в SOAP, но отсутствуют в XML-RPC)?",
+    options: [
+      "Именованные массивы и структуры",
+      "Определяемые разработчиком кодировки",
+      "Определяемые разработчиком типы данных",
+      "Передача скалярных типов данных",
+      "Детализация ошибок"
+    ],
+    answer: [0, 1, 2],
+    explanation: "Таблица сравнения на слайде 26 rpc.pptx: скалярные типы, структуры, массивы и детализация ошибок есть в обоих; а именованные массивы/структуры, пользовательские кодировки и типы данных — только в SOAP.",
+    ref: "rpc.pptx слайд 26"
+  },
+  {
+    id: "ext_61", topic: 9, source: "extra", type: "single", trap: false,
+    question: "Что является аналогом RPC для распределённых объектов в Windows и в Java?",
+    options: [
+      "COM / DCOM в Windows и RMI в Java",
+      "NamedPipe в Windows и CGI в Java",
+      "Mailslot в Windows и JDBC в Java",
+      "ActiveX в Windows и XSLT в Java"
+    ],
+    answer: 0,
+    explanation: "Глава 2.7: развитием RPC в Windows являются COM и DCOM, а в Java — механизм RMI (Remote Method Invocation).",
+    ref: "Глава 2.7"
+  },
+
+  // Тема 10: Безопасность в сетях и параллельный сервер
+  {
+    id: "ext_62", topic: 10, source: "extra", type: "multi", trap: false,
+    question: "На какие 4 пересекающиеся области делятся вопросы сетевой безопасности (по презентации «Безопасность в сетях»)?",
+    options: [
+      "Секретность (конфиденциальность)",
+      "Аутентификация",
+      "Невозможность отказа от авторства",
+      "Обеспечение целостности",
+      "Трансляция адресов"
+    ],
+    answer: [0, 1, 2, 3],
+    explanation: "Слайд 2 «Безопасность в сетях.pptx»: секретность (конфиденциальность), аутентификация, невозможность отказа от авторства, обеспечение целостности.",
+    ref: "Безопасность в сетях.pptx слайд 2"
+  },
+  {
+    id: "ext_63", topic: 10, source: "extra", type: "single", trap: false,
+    question: "Чем аутентификация отличается от авторизации?",
+    options: [
+      "Аутентификация — подтверждение личности (проверка идентификатора), авторизация — проверка/выдача прав доступа",
+      "Авторизация — ввод пароля, аутентификация — присвоение логина",
+      "Это полные синонимы",
+      "Аутентификация работает только на физическом уровне"
+    ],
+    answer: 0,
+    explanation: "Слайды 3–4: идентификация — присвоение/сравнение ID; аутентификация — проверка принадлежности ID субъекту; авторизация — проверка или предоставление прав.",
+    ref: "Безопасность в сетях.pptx слайды 3–4"
+  },
+  {
+    id: "ext_64", topic: 10, source: "extra", type: "single", trap: false,
+    question: "Какой протокол комплекса IPSec обеспечивает только аутентификацию пакетов и целостность БЕЗ шифрования данных, а какой — также и конфиденциальность (шифрование)?",
+    options: [
+      "AH — без шифрования; ESP — с шифрованием и аутентификацией",
+      "ESP — без шифрования; AH — с шифрованием",
+      "IKE — шифрует пакеты; HMAC — создаёт туннель",
+      "Оба протокола шифруют заголовок и данные одинаково"
+    ],
+    answer: 0,
+    explanation: "AH (Authentication Header) обеспечивает аутентификацию и защиту от воспроизведения; ESP (Encapsulating Security Payload) обеспечивает также конфиденциальность (шифрование). IKE согласует параметры SA и ключи.",
+    ref: "Безопасность в сетях.pptx слайд 8"
+  },
+  {
+    id: "ext_65", topic: 10, source: "extra", type: "single", trap: false,
+    question: "Чем транспортный режим IPSec отличается от туннельного режима?",
+    options: [
+      "В транспортном шифруется только полезная нагрузка IP-пакета; в туннельном — весь IP-пакет целиком оборачивается в новый IP-пакет",
+      "В туннельном заголовок IP остаётся открытым, а в транспортном — шифруется",
+      "Транспортный режим работает только в UDP, туннельный — только в TCP",
+      "Транспортный режим использует RSA, а туннельный — только DES"
+    ],
+    answer: 0,
+    explanation: "Слайд 9: в транспортном режиме заголовок IP не шифруется (хост↔хост); в туннельном весь IP-пакет шифруется и помещается в новый IP-пакет (VPN).",
+    ref: "Безопасность в сетях.pptx слайд 9"
+  },
+  {
+    id: "ext_66", topic: 10, source: "extra", type: "single", trap: false,
+    question: "Каковы размер блока и эффективная длина ключа в алгоритме шифрования DES?",
+    options: [
+      "Блок 64 бита, ключ 56 бит (+8 бит контроля чётности), 16 циклов Фейстеля",
+      "Блок 128 бит, ключ 128/192/256 бит",
+      "Блок 512 бит, ключ 64 бита",
+      "Блок 64 бита, ключ 256 бит"
+    ],
+    answer: 0,
+    explanation: "DES оперирует 64-битными блоками и 56-битным ключом (ещё 8 бит — чётность) за 16 раундов Фейстеля. Блок 128 бит и ключи 128/192/256 бит — это обязательные требования конкурса AES.",
+    ref: "Безопасность в сетях.pptx слайды 14–16, 22"
+  },
+  {
+    id: "ext_67", topic: 10, source: "extra", type: "single", trap: false,
+    question: "Какие пары чисел образуют открытый и закрытый ключи в асимметричном алгоритме RSA?",
+    options: [
+      "Открытый (e, n), закрытый (d, n), где n = p * q",
+      "Открытый (p, q), закрытый (e, d)",
+      "Открытый (d, n), закрытый (e, n)",
+      "Один общий секретный ключ из 56 бит"
+    ],
+    answer: 0,
+    explanation: "Слайды 24–26: пара (e, n) образует открытый ключ, пара (d, n) — закрытый (тайный) ключ; безопасность основана на сложности факторизации n = p*q.",
+    ref: "Безопасность в сетях.pptx слайды 24–26"
+  },
+  {
+    id: "ext_68", topic: 10, source: "extra", type: "single", trap: false,
+    question: "Какой механизм Windows рассматривается в Главе 6 для защиты общего списка подключений (ListContact) от одновременного доступа потоков AcceptServer и GarbageCleaner?",
+    options: [
+      "Критическая секция (CRITICAL_SECTION: EnterCriticalSection / LeaveCriticalSection)",
+      "Функция WSACleanup",
+      "Широковещание Mailslot",
+      "Протокол ARP"
+    ],
+    answer: 0,
+    explanation: "В Главе 6.5 для исключения одновременной работы с ListContact потоками AcceptServer и GarbageCleaner применяется CRITICAL_SECTION.",
+    ref: "Глава 6.5"
+  },
+  {
+    id: "ext_69", topic: 10, source: "extra", type: "single", trap: false,
+    question: "Чем параллельный сервер принципиально отличается от итеративного?",
+    options: [
+      "Параллельный обслуживает несколько клиентов одновременно с помощью потоков или процессов ОС, а итеративный — поочерёдно",
+      "Итеративный работает по TCP, а параллельный — только по UDP",
+      "Параллельный не использует bind и listen",
+      "Итеративный всегда работает на порту 80"
+    ],
+    answer: 0,
+    explanation: "Глава 1.3 и Глава 6: параллельный сервер распараллеливает обработку клиентских запросов, итеративный обслуживает их по очереди.",
+    ref: "Глава 1.3 / Глава 6"
+  },
+  {
+    id: "ext_70", topic: 10, source: "extra", type: "single", trap: false,
+    question: "Какой режим работы сокета рекомендуется использовать для управляемого подключения клиентов в параллельном сервере?",
+    options: [
+      "Неблокирующий режим (ioctlsocket)",
+      "Широковещательный режим (SO_BROADCAST)",
+      "Только режим RAW-сокетов",
+      "Режим Mailslot"
+    ],
+    answer: 0,
+    explanation: "Из Итогов Главы 6: «Для подключения клиентов к параллельному серверу применяется неблокирующий режим работы сокета, позволяющий сделать этот процесс управляемым».",
+    ref: "Глава 6 (Итоги главы)"
+  }
+];
+
+// ID вопросов, входящих в Первый тест (9 уникальных + 10 совпадающих с Итоговым = 19)
+const FIRST_TEST_IDS = [
+  "fst_01", "fin_04", "fin_50", "fin_49", "fst_05", "fst_06", "fst_07",
+  "fin_02", "fst_09", "fin_52", "fin_53", "fin_42", "fin_03", "fst_14",
+  "fst_15", "fin_48", "fin_51", "fst_18", "fst_19"
+];
+
+const LS_KEY = "psp_shiman_trainer_v1";
+let store = { solved: [], errors: [], learnedCards: [], theme: "dark" };
+try {
+  const raw = localStorage.getItem(LS_KEY);
+  if (raw) store = Object.assign(store, JSON.parse(raw));
+} catch (_) {}
+
+function saveStore() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (_) {}
+  updateMenuStats();
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", store.theme === "light" ? "light" : "dark");
+  document.getElementById("btnTheme").textContent = store.theme === "light" ? "🌙 Тёмная тема" : "☀️ Светлая тема";
+}
+
+function updateMenuStats() {
+  document.getElementById("statTotal").textContent = QUESTIONS.length;
+  document.getElementById("statSolved").textContent = store.solved.length;
+  document.getElementById("statErrors").textContent = store.errors.length;
+  document.getElementById("statCards").textContent = store.learnedCards.length;
+  const errBtn = document.getElementById("startErrors");
+  const errHint = document.getElementById("errorCardHint");
+  if (store.errors.length === 0) {
+    errBtn.disabled = true;
+    errHint.textContent = "Ошибок в списке пока нет — так держать!";
+  } else {
+    errBtn.disabled = false;
+    errHint.textContent = `Накопилось вопросов для отработки: ${store.errors.length}`;
+  }
+}
+
+function initTopicCheckboxes() {
+  const box = document.getElementById("topicCheckboxes");
+  box.innerHTML = "";
+  TOPICS.forEach((t, idx) => {
+    const num = idx + 1;
+    const count = QUESTIONS.filter(q => q.topic === num).length;
+    const lbl = document.createElement("label");
+    lbl.className = "topic-check";
+    lbl.innerHTML = `<input type="checkbox" class="t-cb" value="${num}" checked> <span>${escapeHtml(t)} (${count})</span>`;
+    box.appendChild(lbl);
+  });
+}
+
+// Состояние активной сессии
+let session = {
+  mode: "quiz", // 'flash' | 'quiz' | 'exam'
+  title: "",
+  list: [],
+  idx: 0,
+  answers: {}, // id -> { given, checked, isCorrect }
+  timerSec: 0,
+  timerId: null
+};
+
+function startSession(mode, title, list, examMinutes) {
+  if (!list.length) {
+    alert("Нет вопросов по выбранным параметрам!");
+    return;
+  }
+  clearInterval(session.timerId);
+  session = { mode, title, list, idx: 0, answers: {}, timerSec: (examMinutes || 0) * 60, timerId: null };
+  document.getElementById("menuWrap").classList.add("hidden");
+  document.getElementById("sessionWrap").classList.add("active");
+  document.getElementById("qCard").style.display = "block";
+  document.getElementById("resultsCard").classList.remove("show");
+  document.getElementById("sessionTitle").textContent = title;
+
+  const timerPill = document.getElementById("timerPill");
+  if (mode === "exam") {
+    timerPill.style.display = "inline-block";
+    renderTimer();
+    session.timerId = setInterval(() => {
+      session.timerSec--;
+      renderTimer();
+      if (session.timerSec <= 0) {
+        clearInterval(session.timerId);
+        finishExam();
+      }
+    }, 1000);
+  } else {
+    timerPill.style.display = "none";
+  }
+
+  renderQuestion();
+}
+
+function renderTimer() {
+  const m = Math.floor(Math.max(0, session.timerSec) / 60);
+  const s = Math.max(0, session.timerSec) % 60;
+  const pill = document.getElementById("timerPill");
+  pill.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  pill.classList.toggle("warn", session.timerSec <= 60);
+}
+
+function backToMenu() {
+  clearInterval(session.timerId);
+  document.getElementById("sessionWrap").classList.remove("active");
+  document.getElementById("menuWrap").classList.remove("hidden");
+  updateMenuStats();
+}
+
+function normalizeText(s) {
+  return String(s).trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function checkIsCorrect(q, given) {
+  if (given === undefined || given === null) return false;
+  if (q.type === "single") return given === q.answer;
+  if (q.type === "multi") {
+    if (!Array.isArray(given)) return false;
+    const a = given.slice().sort((x, y) => x - y);
+    const b = q.answer.slice().sort((x, y) => x - y);
+    return a.length === b.length && a.every((v, i) => v === b[i]);
+  }
+  if (q.type === "text") {
+    const val = normalizeText(given);
+    return q.answer.some(ok => normalizeText(ok) === val);
+  }
+  return false;
+}
+
+function formatCorrectAnswer(q) {
+  if (q.type === "single") return q.options[q.answer];
+  if (q.type === "multi") return q.answer.map(i => q.options[i]).join(" • ");
+  return q.answer[0];
+}
+
+function recordResult(q, isCorrect) {
+  if (isCorrect) {
+    if (!store.solved.includes(q.id)) store.solved.push(q.id);
+    store.errors = store.errors.filter(id => id !== q.id);
+  } else {
+    if (!store.errors.includes(q.id)) store.errors.push(q.id);
+  }
+  saveStore();
+}
+
+function renderQuestion() {
+  const q = session.list[session.idx];
+  const total = session.list.length;
+  document.getElementById("sessionCounter").textContent = `${session.idx + 1} / ${total}`;
+  document.getElementById("progressBar").style.width = `${((session.idx + 1) / total) * 100}%`;
+
+  const correctCount = Object.values(session.answers).filter(a => a.checked && a.isCorrect).length;
+  const scoreBadge = document.getElementById("sessionScore");
+  if (session.mode === "exam") {
+    const answeredCount = Object.values(session.answers).filter(a => a.given !== undefined).length;
+    scoreBadge.textContent = `Отвечено: ${answeredCount}/${total}`;
+  } else if (session.mode === "flash") {
+    scoreBadge.textContent = `Знаю: ${store.learnedCards.length}`;
+  } else {
+    scoreBadge.textContent = `Верно: ${correctCount}`;
+  }
+
+  // Badges
+  const badges = document.getElementById("qBadges");
+  let bHtml = `<span class="badge">${escapeHtml(TOPICS[q.topic - 1])}</span>`;
+  if (q.source === "final") bHtml += `<span class="badge real">Итоговый тест</span>`;
+  else if (q.source === "first") bHtml += `<span class="badge real">Первый тест</span>`;
+  else bHtml += `<span class="badge">Доп. по материалам</span>`;
+  if (q.trap) bHtml += `<span class="badge trap">⚠️ Ловушка Шимана</span>`;
+  if (q.type === "multi") bHtml += `<span class="badge multi">Несколько вариантов</span>`;
+  if (q.type === "text") bHtml += `<span class="badge multi">Ввод текста</span>`;
+  badges.innerHTML = bHtml;
+
+  document.getElementById("qText").textContent = q.question;
+  document.getElementById("btnPrev").disabled = session.idx === 0;
+
+  if (session.mode === "flash") {
+    document.getElementById("quizBody").style.display = "none";
+    document.getElementById("flashBody").style.display = "block";
+    document.getElementById("flashActionBtns").style.display = "flex";
+    document.getElementById("quizNextBtns").style.display = "none";
+    document.getElementById("qHint").textContent = "Попробуй сформулировать ответ в уме, затем открой проверку.";
+    document.getElementById("kbdHint").textContent = "Пробел — показать ответ • 1 — Повторить • 2 — Знаю • ←/→ — навигация";
+
+    document.getElementById("flashAnswer").classList.remove("show");
+    document.getElementById("btnShowFlash").style.display = "inline-block";
+    document.getElementById("flashAnsText").textContent = "Ответ: " + formatCorrectAnswer(q);
+    document.getElementById("flashAnsExp").textContent = q.explanation;
+    document.getElementById("flashAnsRef").textContent = "Источник: " + q.ref;
+    return;
+  }
+
+  // Quiz or Exam mode
+  document.getElementById("quizBody").style.display = "block";
+  document.getElementById("flashBody").style.display = "none";
+  document.getElementById("flashActionBtns").style.display = "none";
+  document.getElementById("quizNextBtns").style.display = "flex";
+  document.getElementById("kbdHint").textContent = "1–5 — выбор варианта • Enter — подтвердить / следующий вопрос";
+
+  const state = session.answers[q.id] || {};
+  const isExam = session.mode === "exam";
+  const isChecked = !!state.checked;
+
+  const optBox = document.getElementById("optionsBox");
+  const textBox = document.getElementById("textBox");
+  const multiRow = document.getElementById("multiSubmitRow");
+  const fb = document.getElementById("feedbackBox");
+  const hint = document.getElementById("qHint");
+
+  optBox.innerHTML = "";
+  fb.className = "feedback";
+
+  if (q.type === "text") {
+    optBox.style.display = "none";
+    multiRow.style.display = "none";
+    textBox.style.display = "flex";
+    hint.textContent = "Введи точный ответ (числа без единиц измерения; слова как в условии).";
+    const inp = document.getElementById("textInput");
+    const btnT = document.getElementById("btnSubmitText");
+    inp.value = state.given || "";
+    inp.disabled = isChecked && !isExam;
+    btnT.style.display = isExam ? "none" : "inline-block";
+    btnT.disabled = isChecked;
+    setTimeout(() => inp.focus(), 20);
+  } else {
+    textBox.style.display = "none";
+    optBox.style.display = "flex";
+    if (q.type === "multi") {
+      hint.textContent = "Выбери ВСЕ подходящие варианты и нажми «Подтвердить выбор».";
+      multiRow.style.display = isExam || isChecked ? "none" : "block";
+    } else {
+      hint.textContent = isExam ? "Выбери один вариант ответа." : "Выбери один вариант для мгновенной проверки.";
+      multiRow.style.display = "none";
+    }
+
+    const selectedArr = q.type === "multi" ? (state.given || []) : (state.given !== undefined ? [state.given] : []);
+    const correctArr = q.type === "multi" ? q.answer : [q.answer];
+
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      if (selectedArr.includes(i)) btn.classList.add("selected");
+      if (isChecked && !isExam) {
+        btn.disabled = true;
+        if (correctArr.includes(i)) btn.classList.add("correct");
+        else if (selectedArr.includes(i)) btn.classList.add("wrong");
+      }
+      btn.innerHTML = `<span class="opt-key">${i + 1}</span><span>${escapeHtml(opt)}</span>`;
+      btn.addEventListener("click", () => handleOptionClick(i));
+      optBox.appendChild(btn);
+    });
+  }
+
+  if (isChecked && !isExam) {
+    showFeedback(q, state.isCorrect);
+  }
+
+  const nextBtn = document.getElementById("btnNext");
+  nextBtn.textContent = session.idx === total - 1
+    ? (isExam ? "Завершить экзамен ✓" : "Показать итоги ✓")
+    : "Следующий →";
+}
+
+function handleOptionClick(optIdx) {
+  const q = session.list[session.idx];
+  const isExam = session.mode === "exam";
+  if (!session.answers[q.id]) session.answers[q.id] = {};
+  const st = session.answers[q.id];
+  if (st.checked && !isExam) return;
+
+  if (q.type === "single") {
+    st.given = optIdx;
+    if (!isExam) {
+      st.checked = true;
+      st.isCorrect = checkIsCorrect(q, optIdx);
+      recordResult(q, st.isCorrect);
+    }
+    renderQuestion();
+  } else if (q.type === "multi") {
+    let arr = Array.isArray(st.given) ? st.given.slice() : [];
+    if (arr.includes(optIdx)) arr = arr.filter(x => x !== optIdx);
+    else arr.push(optIdx);
+    st.given = arr;
+    renderQuestion();
+  }
+}
+
+function submitMulti() {
+  const q = session.list[session.idx];
+  const st = session.answers[q.id] || {};
+  if (!st.given || !st.given.length) {
+    alert("Выбери хотя бы один вариант.");
+    return;
+  }
+  st.checked = true;
+  st.isCorrect = checkIsCorrect(q, st.given);
+  session.answers[q.id] = st;
+  recordResult(q, st.isCorrect);
+  renderQuestion();
+}
+
+function submitText() {
+  const q = session.list[session.idx];
+  const val = document.getElementById("textInput").value;
+  if (!val.trim()) return;
+  const st = { given: val, checked: true, isCorrect: checkIsCorrect(q, val) };
+  session.answers[q.id] = st;
+  recordResult(q, st.isCorrect);
+  renderQuestion();
+}
+
+function showFeedback(q, isCorrect) {
+  const fb = document.getElementById("feedbackBox");
+  fb.className = "feedback show " + (isCorrect ? "ok" : "bad");
+  document.getElementById("feedbackTitle").textContent = isCorrect
+    ? "✅ Верно!"
+    : `❌ Неверно. Правильный ответ: ${formatCorrectAnswer(q)}`;
+  document.getElementById("feedbackBody").textContent = q.explanation;
+  document.getElementById("feedbackRef").textContent = "Источник: " + q.ref;
+}
+
+function finishExam() {
+  clearInterval(session.timerId);
+  let correct = 0;
+  const topicStats = {};
+  const wrongList = [];
+
+  session.list.forEach(q => {
+    const st = session.answers[q.id] || {};
+    const ok = checkIsCorrect(q, st.given);
+    st.checked = true;
+    st.isCorrect = ok;
+    session.answers[q.id] = st;
+    recordResult(q, ok);
+
+    if (ok) correct++;
+    else wrongList.push({ q, given: st.given });
+
+    if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, ok: 0 };
+    topicStats[q.topic].total++;
+    if (ok) topicStats[q.topic].ok++;
+  });
+
+  document.getElementById("qCard").style.display = "none";
+  const res = document.getElementById("resultsCard");
+  res.classList.add("show");
+
+  const pct = Math.round((correct / session.list.length) * 100);
+  document.getElementById("resTitle").textContent = session.mode === "exam" ? "Результаты экзамена" : "Итоги тренировки";
+  document.getElementById("resSummary").textContent = `Правильных ответов: ${correct} из ${session.list.length} (${pct}%)`;
+
+  const tbody = document.querySelector("#resTable tbody");
+  tbody.innerHTML = "";
+  Object.keys(topicStats).sort((a, b) => a - b).forEach(tNum => {
+    const s = topicStats[tNum];
+    const tp = Math.round((s.ok / s.total) * 100);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${escapeHtml(TOPICS[tNum - 1])}</td><td>${s.ok} / ${s.total}</td><td><strong>${tp}%</strong></td>`;
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById("btnResErrors").style.display = wrongList.length ? "inline-block" : "none";
+
+  const wl = document.getElementById("resWrongList");
+  if (!wrongList.length) {
+    wl.innerHTML = `<p style="color:var(--green);font-weight:700">Ни одной ошибки! Отличная готовность.</p>`;
+  } else {
+    wl.innerHTML = `<h3>Разбор ошибок (${wrongList.length}):</h3>`;
+    wrongList.forEach(({ q, given }) => {
+      let givenText = "Нет ответа";
+      if (given !== undefined) {
+        if (q.type === "single") givenText = q.options[given];
+        else if (q.type === "multi") givenText = given.map(i => q.options[i]).join(", ");
+        else givenText = given;
+      }
+      const div = document.createElement("div");
+      div.className = "wrong-item";
+      div.innerHTML = `
+        <div style="font-weight:600;margin-bottom:4px">${escapeHtml(q.question)}</div>
+        <div style="color:var(--red)">Ваш ответ: ${escapeHtml(givenText)}</div>
+        <div style="color:var(--green)">Правильно: ${escapeHtml(formatCorrectAnswer(q))}</div>
+        <div style="color:var(--muted);margin-top:4px">${escapeHtml(q.explanation)}</div>
+      `;
+      wl.appendChild(div);
+    });
+  }
+}
+
+// Обработчики кнопок меню
+document.getElementById("btnTheme").addEventListener("click", () => {
+  store.theme = store.theme === "light" ? "dark" : "light";
+  applyTheme();
+  saveStore();
+});
+
+document.getElementById("btnResetProgress").addEventListener("click", () => {
+  if (confirm("Сбросить историю решённых вопросов, ошибок и выученных карточек?")) {
+    store.solved = [];
+    store.errors = [];
+    store.learnedCards = [];
+    saveStore();
+  }
+});
+
+document.getElementById("startFlash").addEventListener("click", () => {
+  const f = document.getElementById("flashFilter").value;
+  let list = QUESTIONS.slice();
+  if (f === "traps") list = list.filter(q => q.trap);
+  else if (f === "real") list = list.filter(q => q.source !== "extra");
+  else if (f === "unlearned") list = list.filter(q => !store.learnedCards.includes(q.id));
+  startSession("flash", "⚡ Быстрые карточки", shuffle(list));
+});
+
+document.getElementById("startReal").addEventListener("click", () => {
+  const s = document.getElementById("realSet").value;
+  const doShuffle = document.getElementById("realShuffle").checked;
+  let list = [];
+  let title = "";
+  if (s === "final") {
+    list = QUESTIONS.filter(q => q.source === "final");
+    title = "🎯 Итоговый тест Шимана (54 вопр.)";
+  } else if (s === "first") {
+    list = FIRST_TEST_IDS.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+    title = "🎯 Первый тест Шимана (19 вопр.)";
+  } else {
+    list = QUESTIONS.filter(q => q.source === "final" || q.source === "first");
+    title = "🎯 Все реальные вопросы Шимана (63 вопр.)";
+  }
+  if (doShuffle) list = shuffle(list);
+  startSession("quiz", title, list);
+});
+
+document.getElementById("startExam").addEventListener("click", () => {
+  const mins = Math.max(5, Math.min(60, parseInt(document.getElementById("examMinutes").value, 10) || 15));
+  // Приоритет реальным вопросам и ловушкам + добор из дополнительных ровно до 54
+  const realPool = shuffle(QUESTIONS.filter(q => q.source !== "extra"));
+  const extraPool = shuffle(QUESTIONS.filter(q => q.source === "extra"));
+  const combined = shuffle(realPool.slice(0, 34).concat(extraPool.slice(0, 20)));
+  startSession("exam", "⏱️ Имитация экзамена (54 вопроса)", combined, mins);
+});
+
+document.getElementById("startErrors").addEventListener("click", () => {
+  const list = shuffle(store.errors.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean));
+  startSession("quiz", "🔁 Работа над ошибками", list);
+});
+
+document.getElementById("btnTopicsAll").addEventListener("click", () => {
+  document.querySelectorAll(".t-cb").forEach(cb => cb.checked = true);
+});
+document.getElementById("btnTopicsNone").addEventListener("click", () => {
+  document.querySelectorAll(".t-cb").forEach(cb => cb.checked = false);
+});
+
+document.getElementById("startTopics").addEventListener("click", () => {
+  const selectedTopics = [...document.querySelectorAll(".t-cb:checked")].map(cb => Number(cb.value));
+  const onlyExtra = document.getElementById("topicOnlyExtra").checked;
+  const doShuffle = document.getElementById("topicShuffle").checked;
+  let list = QUESTIONS.filter(q => selectedTopics.includes(q.topic));
+  if (onlyExtra) list = list.filter(q => q.source === "extra");
+  if (doShuffle) list = shuffle(list);
+  startSession("quiz", "📚 Тренировка по темам", list);
+});
+
+// Навигация и действия в сессии
+document.getElementById("btnBackMenu").addEventListener("click", backToMenu);
+document.getElementById("btnResMenu").addEventListener("click", backToMenu);
+document.getElementById("btnResErrors").addEventListener("click", () => {
+  const list = shuffle(store.errors.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean));
+  startSession("quiz", "🔁 Работа над ошибками", list);
+});
+
+document.getElementById("btnPrev").addEventListener("click", () => {
+  if (session.idx > 0) {
+    if (session.mode === "exam") saveExamTextCurrent();
+    session.idx--;
+    renderQuestion();
+  }
+});
+
+function saveExamTextCurrent() {
+  const q = session.list[session.idx];
+  if (q && q.type === "text") {
+    const val = document.getElementById("textInput").value;
+    if (val.trim()) {
+      session.answers[q.id] = { given: val, checked: false, isCorrect: false };
+    }
+  }
+}
+
+document.getElementById("btnNext").addEventListener("click", () => {
+  if (session.mode === "exam") saveExamTextCurrent();
+  if (session.idx < session.list.length - 1) {
+    session.idx++;
+    renderQuestion();
+  } else {
+    finishExam();
+  }
+});
+
+document.getElementById("btnSubmitMulti").addEventListener("click", submitMulti);
+document.getElementById("btnSubmitText").addEventListener("click", submitText);
+document.getElementById("textInput").addEventListener("input", () => {
+  if (session.mode === "exam") saveExamTextCurrent();
+});
+
+document.getElementById("btnShowFlash").addEventListener("click", () => {
+  document.getElementById("flashAnswer").classList.add("show");
+  document.getElementById("btnShowFlash").style.display = "none";
+});
+
+document.getElementById("btnFlashRepeat").addEventListener("click", () => {
+  const q = session.list[session.idx];
+  store.learnedCards = store.learnedCards.filter(id => id !== q.id);
+  saveStore();
+  if (session.idx < session.list.length - 1) { session.idx++; renderQuestion(); }
+  else { alert("Круг карточек завершён! Можно перемешать ещё раз."); backToMenu(); }
+});
+
+document.getElementById("btnFlashKnow").addEventListener("click", () => {
+  const q = session.list[session.idx];
+  if (!store.learnedCards.includes(q.id)) store.learnedCards.push(q.id);
+  saveStore();
+  if (session.idx < session.list.length - 1) { session.idx++; renderQuestion(); }
+  else { alert("Круг карточек завершён! Отлично!"); backToMenu(); }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!document.getElementById("sessionWrap").classList.contains("active")) return;
+  if (document.getElementById("resultsCard").classList.contains("show")) return;
+  const q = session.list[session.idx];
+  if (!q) return;
+
+  if (session.mode === "flash") {
+    if (e.code === "Space") {
+      e.preventDefault();
+      document.getElementById("btnShowFlash").click();
+    } else if (e.key === "1") {
+      document.getElementById("btnFlashRepeat").click();
+    } else if (e.key === "2") {
+      document.getElementById("btnFlashKnow").click();
+    } else if (e.key === "ArrowLeft") {
+      document.getElementById("btnPrev").click();
+    } else if (e.key === "ArrowRight") {
+      if (session.idx < session.list.length - 1) { session.idx++; renderQuestion(); }
+    }
+    return;
+  }
+
+  if (e.target.tagName === "INPUT") {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const st = session.answers[q.id];
+      if (session.mode === "exam" || (st && st.checked)) document.getElementById("btnNext").click();
+      else submitText();
+    }
+    return;
+  }
+
+  if (["1", "2", "3", "4", "5"].includes(e.key) && q.options) {
+    const idx = Number(e.key) - 1;
+    if (idx < q.options.length) handleOptionClick(idx);
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    const st = session.answers[q.id];
+    if (q.type === "multi" && session.mode !== "exam" && !(st && st.checked)) {
+      submitMulti();
+    } else {
+      document.getElementById("btnNext").click();
+    }
+  }
+});
+
+applyTheme();
+initTopicCheckboxes();
+updateMenuStats();
+</script>
+</body>
+</html>
